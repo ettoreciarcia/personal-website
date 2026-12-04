@@ -17,8 +17,8 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
-    "marked": "^18.3.0",
-    "sharp": "^0.35.5",
+    "marked": "^18.4.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.4"
   },
   "devDependencies": {
