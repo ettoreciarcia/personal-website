@@ -10,6 +10,8 @@ Then came the first computer science lessons at school. Truth be told, I had cho
 
 When it was time to choose which university to attend, I chose Computer Engineering at Federico II in Naples. After a rocky start, I began to enjoy the journey: programming, networks, computer architecture, and a lot of math and physics. During my fourth year (I should have finished the degree the previous year, darn it), I received a job offer from a nearby company that seemed to be involved in IT.
 
+<a id="year-2019"></a>
+
 ## There's a new SysAdmin in town! [Job experience] 
 
 This is where my professional life chapter begins. I was still finishing my studies and wanted to do it part-time. That "system administrator" position seemed perfect to start and balance both. I was young and naive, knowing nothing about the working world. 
@@ -69,6 +71,8 @@ I didn't want to go back to work, I had some studies to finish
 In the following months, I dedicated my time to university studies, trying to complete my bachelor's degree. I was five exams away from finishing; I passed 3 of them in 4 months.
 Wow, I can still do it. I can still study!
 
+<a id="year-2021"></a>
+
 ## [Cyber Hackademy](https://cyberhackademy.unina.it/) [Skill up]
 
 Meanwhile, the opportunity to attend a cybersecurity academy organized by my university arose. For the top five performers, there was a scholarship up for grabs. Even though I was only studying at that time, I decided to give it a shot.
@@ -85,6 +89,8 @@ And here we are on stage that day, presenting our project.
 
 ![Cyber Hack](/cyberhack.png)
 
+
+<a id="year-2022"></a>
 
 ## [Epsilon](https://www.epsilonline.com/): game changer [Job experience]
 
@@ -130,6 +136,8 @@ It was a highly formative period, the resources and links Gaspare shared with me
 
 The meetings I had with Gaspare laid the foundation for what came next.
 
+<a id="year-2023"></a>
+
 ## [SIGHUP](https://sighup.io/): Kubernetes time [Job experience]
 
 During my journey at Epsilon, I was asked to delve into studying a Kubernetes Cluster in an on-premise environment. Until then, I had only seen Kubernetes in its managed AWS version.
@@ -148,8 +156,6 @@ Then a position opened up in that company.
 
 And then...
 
-![SIGHUP](/joinSIGHUP.png)
-
 And now, I find myself here, working in the fantastic Team 2 of the Cloud Native Solution Engineer (CNSE). I only see my colleagues at company events; the work is fully remote.
 I'm growing a lot, learning many new things, and others I thought I knew.
 
@@ -157,13 +163,39 @@ And it's through SIGHUP that I had the opportunity to participate in the [Kubern
 
 ![KCD](/KCD.png)
 
-## Current state
+<a id="year-2024"></a>
 
-Currently, I work at SIGHUP remotely from my beautiful home office (perhaps in the future, I will dedicate a page to my home office setup).
+## A new chapter at SUSE [Job experience]
 
-![workstation](/workstation.png)
+In March 2024, SIGHUP was acquired by an Italian cloud provider. The transition took some time, but from the first day it was clear to me that the new direction would not be a good fit.
 
-The technologies I work with the most are Kubernetes, AWS services related to Kubernetes (VPC, EC2, S3, EKS), Ansible, Terraform and Kong Gateway.
+I received a pay rise in July 2024, but the SIGHUP I knew no longer existed. Almost everyone who had joined with me or shortly before me had left for Italian and European product companies, and I knew I would do the same.
+
+I started interviewing with companies that reached out to me on LinkedIn. I passed every interview, but never accepted any of the offers. I had become picky.
+
+Then SUSE contacted me about a Premium Engineer position on a Northern Europe team. At first, I hesitated over the role. I decided to accept when I understood that I would be a technical advisor for the projects I supported.
+
+In November 2024, I joined SUSE and its fantastic Northern Europe team.
+
+<a id="year-2025"></a>
+
+## A CTF, Atlanta, and KubeCon North America
+
+In November 2025, I won a three-day internal CTF. The competition covered a broad portfolio of technologies. Teams were formed at random, and I think mine was one of the most balanced in terms of expertise across that portfolio.
+
+The first prize was a trip to Atlanta for KubeCon North America 2025. It was a fantastic experience and my first trip to the United States.
+
+![Atlanta](/images/atlanta.png)
+
+<a id="today"></a>
+
+## Today
+
+I work at SUSE as a Premium Engineer and technical advisor for mission-critical Kubernetes platforms, including RKE2, k3s, Rancher, and Harvester. I help engineering teams with reliability, security, diagnostics, and upgrade planning, working remotely with the Northern Europe team.
+
+![Workstation](/workstation.png)
+
+The technologies I work with most include Kubernetes, Linux, Helm, Calico, Cilium, Prometheus, and Grafana.
 
 When I'm not engaged in IT-related activities, I'm probably watching some anime with my super nerdy girlfriend.
 And if we're not doing that, we're probably at a comic book convention.

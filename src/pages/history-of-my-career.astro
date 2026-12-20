@@ -7,8 +7,29 @@ import { Content } from '../data/history-of-my-career.md';
 
 <Base title="History of my career" description="How I went from tinkering with computers to Kubernetes and cloud engineering.">
   <PageTitle eyebrow="Personal" title="History of my career" />
-  <div class="prose max-w-none" data-pagefind-body>
-    <Content />
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_8rem] lg:items-start">
+    <div class="prose max-w-none min-w-0" data-pagefind-body>
+      <Content />
+    </div>
+    <nav aria-label="Jump to a year" class="lg:sticky lg:top-24 lg:order-last">
+      <p class="label mb-3">Jump to</p>
+      <ol class="relative border-l border-line ml-1.5 space-y-1">
+        {[
+          ['2019', 'year-2019'],
+          ['2021', 'year-2021'],
+          ['2022', 'year-2022'],
+          ['2023', 'year-2023'],
+          ['2024', 'year-2024'],
+          ['2025', 'year-2025'],
+          ['Today', 'today'],
+        ].map(([year, id]) => (
+          <li class="relative pl-5">
+            <span class="absolute -left-[4px] top-2 size-1.5 rounded-full bg-line ring-4 ring-bg" />
+            <a href={`#${id}`} class="underline-link text-sm text-fg-muted hover:text-fg">{year}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   </div>
   <p class="mt-14 pt-8 border-t border-line/60 text-sm"><a href="/experience/" class="underline-link text-fg-muted">← Back to experience</a></p>
   <ProseEnhancements />
