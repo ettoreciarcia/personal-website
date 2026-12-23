@@ -36,7 +36,7 @@ const {
   mainClass = '',
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Kubernetes & Cloud Engineer`;
+const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Cloud & Kubernetes Engineer`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // JPEG at a fixed width: every network renders it (LinkedIn ignores WebP) and the dimensions are known.
@@ -62,7 +62,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE.title} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/icon.png" />

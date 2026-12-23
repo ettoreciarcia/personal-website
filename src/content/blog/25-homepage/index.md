@@ -1,10 +1,13 @@
 ---
-title: "Homepage: a single pain of glass for your Homelab"
+title: "Homepage: a single pane of glass for your Homelab"
 date: 2025-05-23
 summary: Too many endpoints? Don’t worry, Homepage has you covered.
 category: Homelab
 tags:
   - Homelab
+  - Docker
+  - Kubernetes
+  - How To
 image: ./featured.png
 ---
 
@@ -68,13 +71,13 @@ services:
 ```
 
 
-Now just run
+Now just run:
 
 ```shell
 docker compose up -d
 ```
 
-To start your Homepage container!
+to start your Homepage container!
 
 You can confirm it’s running:
 
@@ -84,7 +87,7 @@ CONTAINER ID   IMAGE                                 COMMAND                  CR
 beadcccb8d75   ghcr.io/gethomepage/homepage:latest   "docker-entrypoint.s…"   54 seconds ago   Up 52 seconds (healthy)   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   homepage
 ```
 
-Now access Homepage at port 3000
+Now access Homepage at port 3000.
 
 ![homepage-dashboard](homepage.png)
 
@@ -113,21 +116,19 @@ providers:
 
 ```
 
-More customization examples can be found at this [link](https://gethomepage.dev/configs/settings/)
+More customization examples can be found at this [link](https://gethomepage.dev/configs/settings/).
 
 
 #### Example 2: Background Image
 
-Add this line to settings.yaml
+Add this line
 
 
 ```
 background: https://images.unsplash.com/photo-1502790671504-542ad42d5189?auto=format&fit=crop&w=2560&q=80
 ```
 
-to the file  ```settings.yaml```
-
-and we get
+to the file `settings.yaml`, and we get:
 
 ![background-homepage](background-homepage.png)
 
@@ -184,7 +185,7 @@ Result:
 
 So far, these are features that every launcher has.
 
-But where Homepage really shines is in the autodiscovery of our containers via annotations.
+But where Homepage really shines is in the autodiscovery of our containers via labels.
 
 ```yaml
 
@@ -231,7 +232,7 @@ my-docker:
 
 ### Let's add this label to our container
 
-For testing purposes I'm using a container running Grafana
+For testing purposes I'm using a container running Grafana:
 
 ```shell
 docker compose -f grafana-compose.yaml up -d
@@ -277,7 +278,7 @@ You can find the full list of currently available widgets at this [link](https:/
 
 ### Widget Customization Example: Pi-hole
 
-Let’s take a look at an example using a widget like Pi-hole
+Let’s take a look at an example using a widget like Pi-hole:
 
 ```shell
     - PiHole:
@@ -290,7 +291,7 @@ Let’s take a look at an example using a widget like Pi-hole
             key: eheh voleviii
 ```
 
-[oscura il tuo token lol]
+(Remember to redact your API key before sharing your config!)
 
 The final result looks like this:
 
@@ -339,21 +340,22 @@ service/homepage created
 ingress.networking.k8s.io/homepage created
 ```
 
-Anche check if our Deployment is ok: 
+Also check if our Deployment is ok:
+
 ```shell
 on ⛵ default () homepage-docker-k8s/kubernetes on  develop [!?⇡] ❯ k get pods
 NAME                        READY   STATUS    RESTARTS   AGE
 homepage-664fd549d4-p449p   1/1     Running   0          2m50s
 ```
 
-Per visualizzare la nostra dashboard
+To view our dashboard:
 
 
 ![kubernetes-dashboard](kubernetes-image.png)
 
 
 
-### Autodiscovery via labels in Kubernetes
+### Autodiscovery via annotations in Kubernetes
 
 Once again, we can use the autodiscovery feature, just like in Docker, this time using annotations on new Ingress resources.
 
@@ -368,7 +370,7 @@ service/nginx-service created
 ingress.networking.k8s.io/nginx-ingress created
 ```
 
-Verifichiamo il nuovo ingress
+Let's check the new Ingress:
 
 ```shell
 on ⛵ default () homepage-docker-k8s/kubernetes on  develop [!?⇡] ❯ k get ingress -A

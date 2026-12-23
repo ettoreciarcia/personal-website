@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import PageTitle from '../components/PageTitle.astro';
 import profile from '../data/profile.json';
 import { Content as About } from '../data/about.md';
+import { personLd, profilePageLd, breadcrumbLd } from '../lib/site';
 
 // Company logos live in src/data/logos/; `work[].logo` in profile.json is the file name.
 const logos = Object.fromEntries(
@@ -19,7 +20,11 @@ const fmt = (iso?: string) =>
   iso ? new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short' }).format(new Date(iso)) : 'Present';
 ---
 
-<Base title="Experience" description="Work experience and education of Ettore Ciarcia.">
+<Base
+  title="Experience"
+  description="Experience of Ettore Ciarcia, Cloud & Kubernetes Engineer: Premium Engineer at SUSE, previously at SIGHUP and Epsilon. Kubernetes, Rancher, AWS, Terraform."
+  jsonLd={[profilePageLd('/experience/', personLd(profile)), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Experience', path: '/experience/' }])]}
+>
   <PageTitle title="Experience">
     <p class="mt-4 text-sm flex flex-wrap gap-x-5 gap-y-1">
       <a href="/uploads/Ettore_Ciarcia_CloudEngineer.pdf" class="underline-link text-fg-muted" target="_blank" rel="noopener">Download CV (PDF)</a>
@@ -73,9 +78,7 @@ const fmt = (iso?: string) =>
         profile.education.map((e) => (
           <li class="pl-7 pb-10 last:pb-0 relative">
             <span class="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-line ring-4 ring-bg" />
-            <p class="label">
-              {fmt(e.start)} — {fmt(e.end)}
-            </p>
+            <p class="label">{e.start ? `${fmt(e.start)} — ${fmt(e.end)}` : e.status}</p>
             <h3 class="mt-1 font-medium">{e.area}</h3>
             <p class="text-sm text-fg-muted">{e.institution}</p>
             {e.summary && <p class="mt-2 text-sm text-fg-muted">{e.summary}</p>}

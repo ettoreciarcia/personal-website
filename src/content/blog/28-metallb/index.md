@@ -7,6 +7,7 @@ tags:
   - Homelab
   - Kubernetes
   - Networking
+  - MetalLB
 image: ./featured.png
 ---
 

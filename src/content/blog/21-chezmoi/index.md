@@ -1,10 +1,12 @@
 ---
-title: Managing dot files with Chezmoi
+title: Managing dotfiles with Chezmoi
 date: 2024-05-19
-summary: How to manage and back up your dot files with Chezmoi
+summary: How to manage and back up your dotfiles with Chezmoi.
 category: Cloud & Kubernetes
 tags:
   - How To
+  - Dotfiles
+  - Developer Experience
 image: ./featured.jpg
 ---
 
@@ -19,7 +21,7 @@ My productivity was significantly impacted without the tools I use daily and wit
 
 After spending the first few days making sure I had every tool installed and configured them all manually, painstakingly populating each dotfile, I thought: there must be a tool in this world that can help me speed up the configuration of a new client when it comes my way.
 
-And so I tried several (some of which COMPLETELY SCREWED UP my old dotfiles), until I found  [Chezmoi](https://www.chezmoi.io/)
+And so I tried several (some of which COMPLETELY SCREWED UP my old dotfiles), until I found [Chezmoi](https://www.chezmoi.io/).
 
 I've been a happy user for over a year now, so it's time to tell you about it.
 
@@ -30,7 +32,7 @@ Chezmoi provides many features beyond symlinking or using a bare git repo includ
 The Chezmoi documentation is really well done (kudos to its creators), which is why I’ll avoid showing you step-by-step how to configure Chezmoi on your client. I’ll just show you my configuration. But first, here are some premises about my use case.
 
 1. I’m using GitHub to store the files synchronized by Chezmoi; having a version control system to manage configurations is incredibly convenient.
-2. Both for hobbies and work, I use two MacBooks, so my dotfiles are synchronized across two similar operating systems
+2. Both for hobbies and work, I use two MacBooks, so my dotfiles are synchronized across two similar operating systems.
 3. I'm terrible at keeping track of configurations, so I absolutely need to automate the processes.
 
 
@@ -48,7 +50,7 @@ Just like Git, Chezmoi also uses a file to specify objects that should not be in
 ### 1.2 Automatically commit and push changes to your repo
 
 
-Having a system like this is useless if you don't keep your dotfiles aligned with Chezmoi. One feature I found very interesting is the autocommit and autopush functionality when a dotfile is modified. To enable these features, you can configure Chezmoi as follows
+Having a system like this is useless if you don't keep your dotfiles aligned with Chezmoi. One feature I found very interesting is the autocommit and autopush functionality when a dotfile is modified. To enable these features, you can configure Chezmoi as follows:
 
 ```toml
 [git]
@@ -56,7 +58,7 @@ Having a system like this is useless if you don't keep your dotfiles aligned wit
     autoPush = true
 ```
 
-Paste this into your *~/.config/chezmoi/chezmoi.toml* file
+Paste this into your *~/.config/chezmoi/chezmoi.toml* file.
 
 ### 1.3 Automatically add changes to your repo
 

@@ -32,13 +32,13 @@ The first component was an HP EliteDesk 705 G4 mini PC purchased on eBay, and he
 ![mini-pc](minipc.jpg)
 
 
-For 185 euros, I managed to bring home (actually had it shipped from Germany) a nice mini PC with very low power consumption, featuring the following specifications:
+For 183 euros, I managed to bring home (actually had it shipped from Germany) a nice mini PC with very low power consumption, featuring the following specifications:
 
-- CPU AMD Ryzen 5 PRO 2400GE (3,20 GHz, 8vCPU)
+- CPU AMD Ryzen 5 PRO 2400GE (3.20 GHz, 8 vCPU)
 - 32 GB RAM
 - 256 GB SSD
 
-The most significant limitation of my small homelab at the moment is the storage capacity, but for less than 200 euros, I doubt I could have found anything better. As I mentioned, this is just the first component. When I exhaust the resources hosting things on this little server, I'll get more. And when I want to have some fun at the network level, I'll buy a few mini PCs to install PfSense, just to have it all.
+The most significant limitation of my small homelab at the moment is the storage capacity, but for less than 200 euros, I doubt I could have found anything better. As I mentioned, this is just the first component. When I exhaust the resources hosting things on this little server, I'll get more. And when I want to have some fun at the network level, I'll buy a few mini PCs to install pfSense, just to have it all.
 
 For now, the idea is to set up a Kubernetes cluster in my homelab and start running some services on it. Then, I'll establish a VPN server, a DNS server, an internal Git, and pipelines.
 
@@ -69,13 +69,13 @@ Proxmox Virtual Environment (Proxmox VE) is an open-source virtualization soluti
 In the end, the choice fell on Proxmox, even though I was on the verge of scrapping everything and opting for ESXi just to have the option of creating clusters with CAPI.
 
 
-## 2 How I install Proxmox on my mini server
+## 2 How I installed Proxmox on my mini server
 
 I created a bootable USB stick for Proxmox using [Ventoy](https://www.ventoy.net/en/index.html) and installed it on the mini-server. Done.
 
 A small tip that might save you a lot of time: in the end, I used a slightly older version of Proxmox due to a compatibility issue between the Proxmox provider for Terraform and the latest Proxmox versions.
 
-The problem is documented in the GitHub issues, which you can find here -> [Error: The terraform-provider-proxmox_v2.9.14 plugin crashed! (Proxmox 8.0.4 latest update) #863](https://github.com/Telmate/terraform-provider-proxmox/issues/863) :cry:
+The problem is documented in the GitHub issues, which you can find here -> [Error: The terraform-provider-proxmox_v2.9.14 plugin crashed! (Proxmox 8.0.4 latest update) #863](https://github.com/Telmate/terraform-provider-proxmox/issues/863) 😢
 
 I attempted to resolve the issue using other providers recommended by the community, but I had no luck with any of them. In the end, I opted for Proxmox version 7.4, which doesn't present significant issues with the Terraform Telmate provider.
 
@@ -85,13 +85,14 @@ In Proxmox Virtual Environment (Proxmox VE), templates are pre-configured images
 
 In my case, I created two templates:
 
-Based on the Rocky Linux 9.3 image
-Based on the Ubuntu 22.03 image
+- Based on the Rocky Linux 9.3 image
+- Based on the Ubuntu 22.04 image
+
 The template creation process seemed too prone to errors for my liking; I hadn't clicked so much in an interface since 2019.
 
 If you're unsure where to start with templates in Proxmox, I recommend this [video](https://www.youtube.com/watch?v=MJgIm03Jxdo), where a template is created from scratch using an image with Cloud Init.
 
-## Enable SSL on the Proxmox node
+## 4 Enable SSL on the Proxmox node
 
 Don't you find it a bit annoying that the connection to Proxmox is not secure?
 
@@ -137,7 +138,7 @@ All I did was create a new user in my AWS account, to which I associated the fol
 
 Remember to modify the variable HOSTED_ZONE_ID!
 
-So, I created a new user with this policy associated, then generated credentials for programmatic access (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+So, I created a new user with this policy associated, then generated credentials for programmatic access (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY).
 
 Having done this, the next step is to move to our Proxmox server and select the ACME option to create a user and configure the right plugin from the DNS API list (there are many; if your domain is registered with a different registrar, ensure that the plugin is available).
 
@@ -157,13 +158,13 @@ The first guest in my homelab will be a Kubernetes cluster, so I need virtual ma
 
 - x3 control planes
 - x3 workers
-- x2 HA-proxy
+- x2 HAProxy
 
-The architecture we aim to achieve looks like this
+The architecture we aim to achieve looks like this:
 
 ![architecture](architecture.png)
 
-This configuration may change in the future. I would like to deprecate the creation of nodes done via Terraform for Kubernetes clusters in favor of Cluster API. However, at the moment, I have not been able to set up a fully functional cluster using the two Cluster API providers for Proxmox that I have found
+This configuration may change in the future. I would like to deprecate the creation of nodes done via Terraform for Kubernetes clusters in favor of Cluster API. However, at the moment, I have not been able to set up a fully functional cluster using the two Cluster API providers for Proxmox that I have found.
 
 
 Once we have created our virtual machines, we can use an Ansible playbook (such as [Kubespray](https://github.com/kubernetes-sigs/kubespray)) to install our preferred Kubernetes distribution. As I mentioned, I am not a fan of this approach and Ansible in general. I will try to steer away from VM configuration via Ansible as soon as possible.
@@ -255,7 +256,7 @@ The secrets we need to protect for interacting with Proxmox are as follows:
 - PM_API_TOKEN_ID
 - PM_API_TOKEN_SECRET
 
-Quelli che invece dobbiamo proteggere per l'account AWS sono 
+The ones we need to protect for the AWS account are:
 
 - AWS_ACCESS_KEY_ID
 - AWS_SECRET_ACCESS_KEY
@@ -264,11 +265,11 @@ How do we protect the secrets? By default, we don't push them to a version contr
 
 In this case, I created a file called  ```.envrc``` and I'm using the [direnv](https://direnv.net) project, which automatically loads the environment variables from this file when I navigate to the project folder.
 
-To prevent these secrets from being accidentally pushed to Git, I added the ```.envrc``` file to the project's ```.gitignore```
+To prevent these secrets from being accidentally pushed to Git, I added the ```.envrc``` file to the project's ```.gitignore```.
 
 ### 5.4 Terraform Code
 
-The Terraform code used for provisioning the architecture I mentioned earlier can be found at this [link](https://github.com/ettoreciarcia/homelab3.0/releases/tag/v0.0.1)
+The Terraform code used for provisioning the architecture I mentioned earlier can be found at this [link](https://github.com/ettoreciarcia/homelab3.0/releases/tag/v0.0.1).
 
 
 I preferred creating separate modules for each virtual machine I will host to reduce the number of lines of HCL I have to write. This made the configuration less flexible, but in case I need a customized VM, I would write ad hoc HCL code for that VM.
@@ -292,14 +293,15 @@ terraform apply
 ``` 
 
 
-If you are a fan of Makefiles, in the Terraform project, you will find one to execute these commands. :heart:
+If you are a fan of Makefiles, in the Terraform project, you will find one to execute these commands. ❤️
 
 Regarding the assignment of IP addresses to virtual machines, I am currently assigning them in the Terraform code and have not made them configurable (I will do so in the future).
 
 I am not entirely satisfied with this configuration for two reasons:
 
-The homelab VMs are on the same network as my LAN.
-After each apply, I have to print the Terraform output to properly configure records in my DNS server.
+- The homelab VMs are on the same network as my LAN.
+- After each apply, I have to print the Terraform output to properly configure records in my DNS server.
+
 I would like to automate this part in the future; perhaps I can find a DNS server that supports creating records through API calls. In that case, I might no longer hardcode the IP addresses in the HCL code but use automation that takes the output and creates the correct records so that they can be resolved within my local network.
 
 To retrieve the output of the just-created resources, you can use the command:
@@ -314,12 +316,12 @@ In Proxmox, we will have our beautiful virtual machines.
 
 ![proxmox-panel](proxmox-panel.png)
 
-The creation of these resources will change in the future, and everything will be managed by a pipeline. I am following the philosophy of 'make it work, then make it beautiful' :heart:
+The creation of these resources will change in the future, and everything will be managed by a pipeline. I am following the philosophy of 'make it work, then make it beautiful' ❤️
 
 
 ## 6 Cost
 
-Let's talk about money! Recently, the costs of all VPSs in the Cloud have increased. One of the best deals I found was the one on Contabo, which offered a VPS with 6 vCPU, 16 GB RAM, 400 GB of storage, and a public IP address for a modest amount of 11.60 euros, including VAT. However, for the first month, I would have to pay a setup fee of 7.32 euros.
+Let's talk about money! Recently, the costs of all VPSs in the Cloud have increased. One of the best deals I found was the one on Contabo, which offered a VPS with 6 vCPU, 16 GB RAM, 400 GB of storage, and a public IP address for a modest amount of 11.59 euros, including VAT. However, for the first month, I would have to pay a setup fee of 7.32 euros.
 
 The annual cost for such a VPS is 18.91 euros for the first month and 11.59 euros per month for the following eleven months, totaling 146.4 euros.
 
@@ -333,29 +335,29 @@ If you want to skip reading everything that follows, I'll try to summarize it be
 | vCPU                        | 8                            | 6                             |
 | Storage                       | 256 GB                       | 400 GB                        |
 | Upfront Cost(Euro)        | 183                          | 7.32                          |
-| Monthly Cost(Euro)        | 2.26                         | 11.50                         |
+| Monthly Cost(Euro)        | 2.26                         | 11.59                         |
 
 
 ### 6.1 Detailed costs
 
-I tracked the kilowatt-hours (kWh) with a power consumption meter, and the result after 24 hours and 40 minutes was 0.407 kWh.
+I tracked the kilowatt-hours (kWh) with a power consumption meter, and the result after 24 hours and 41 minutes was 0.407 kWh.
 
 ![kwh](test.jpg)
 
 For simplicity, we will round the hours to 24 to obtain daily consumption with a 5% error. If we want to be precise, we should calculate the consumption per minute and see how much we consumed in 24 hours. Are we being meticulous? Yes, we are being meticulous.
 
-0,407 KWH / (60min*24)+41min => 0,407KWh/1481 min =>  0,00027 for minute 
+0.407 kWh / ((60 min * 24) + 41 min) => 0.407 kWh / 1481 min => 0.00027 kWh per minute
 
 
 To calculate daily consumption, we multiply the obtained value by the number of minutes in a day, which we know is 1440:
 
-1440min * 0,00027KWh = 0,389 KWh (daily consumption)
+1440 min * 0.00027 kWh = 0.389 kWh (daily consumption)
 
-In a month, we consume
+In a month, we consume:
 
-0,389 KWh * 30 days = 11,67 KWh
+0.389 kWh * 30 days = 11.67 kWh
 
-The cost of 1 KWh on my utility bill is 0.194 euros, so the monthly cost of the mini PC in terms of power consumption is approximately 2.26 euros.
+The cost of 1 kWh on my utility bill is 0.194 euros, so the monthly cost of the mini PC in terms of power consumption is approximately 2.26 euros.
 
 Let's plot two graphs to visualize the expenses of the mini PC and a VPS from Contabo. Considering the Y-axis as the total expense and the X-axis as the months.
 
@@ -370,13 +372,13 @@ The one describing the trend of expenses for the VPS on Contabo is:
 
 ![comparison](comparison.png)
 
-(Chart created in Python using the matplotlib and numpy libraries.")
+(Chart created in Python using the matplotlib and numpy libraries.)
 
-If I use the mini PC for more than 18.5 months, the expense I made will be a smart investment.
+If I use the mini PC for more than 19 months, the expense I made will be a smart investment.
 
 The calculations I made do not take into account any potential increases in electricity costs, increases in the VPS's cost, or potential failures of the mini PC. And let's remember that in this comparison, we are comparing two servers with different hardware.
 
-I hope the mini PC doesn't fail before 18 months! :skull:
+I hope the mini PC doesn't fail before 19 months! 💀
 
 
 ## 7 Conclusions 
@@ -389,7 +391,7 @@ Once we've created the VMs to host Kubernetes, the next step is to configure tho
 We can even create other Kubernetes clusters within our Kubernetes cluster, but to do that, we need a Kubernetes cluster that wasn't created on a Kubernetes cluster because it lacks the Kubernetes cluster needed to create it. Confusing, isn't it?
 ![Sparrow](sparrow.png)
 
-If these were your first steps with Proxmox, I hope the article was comprehensive. In case you encounter any issues, feel free to reach out to me via email or LinkedIn. I'll be happy to help you! :smile:
+If these were your first steps with Proxmox, I hope the article was comprehensive. In case you encounter any issues, feel free to reach out to me via email or LinkedIn. I'll be happy to help you! 😄
 
 ## 8 Useful Links
 

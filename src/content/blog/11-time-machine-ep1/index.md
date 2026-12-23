@@ -1,7 +1,7 @@
 ---
 title: Time Machine - E1
 date: 2023-08-31
-summary: An informal chat about DevOps Philosophy and a DeLorean ready to embark on a Time Travel Adventure
+summary: An informal chat about DevOps Philosophy and a DeLorean ready to embark on a Time Travel Adventure.
 category: Personal
 tags:
   - Time Machine
@@ -38,7 +38,7 @@ The primary aim of DevOps, according to the DevOps library history, is to maximi
 - A shorter lead time between fixes.
 - Increased frequency of deployment.
 
-This has nothing to do with tools, tools are merely the means to achieve this goal
+This has nothing to do with tools, tools are merely the means to achieve this goal.
 
 And looking around now, I find myself inundated with tools.
 
@@ -63,13 +63,13 @@ I could do this by sampling once every five years, thus performing the same depl
 
 Some time ago, I wrote this article [How to deploy your own website on AWS with Terraform and GitHub Actions!](/publication/01-how-to-deploy-your-website/) and included a lot of fancy stuff: Infrastructure as Code with Terraform, site distribution through a CDN, and an S3 bucket on AWS for hosting static content, a pipeline with GitHub Actions for automatic builds and deployment upon push to a Git repository.
 
-Would I have achieved the same result if I had hosted my website on a Raspberry Pi? Sure! Of course, I wouldn't have been able to maintain the SLA that an Amazon S3 bucket provides without cross-region replicas (99.99%). Think about it, these are crazy numbers for a long-haired guy self-hosting his website. We're talking about a maximum downtime of 52m 9.8s per year!
+Would I have achieved the same result if I had hosted my website on a Raspberry Pi? Sure! Of course, I wouldn't have been able to maintain the SLA that an Amazon S3 bucket provides without cross-region replicas (99.99%). Think about it, these are crazy numbers for a long-haired guy self-hosting his website. We're talking about a maximum downtime of 52m 34s per year!
 
 In the next episode, we'll try to put ourselves in the shoes of a "DevOps," one of those who didn't know they were in the early 2000s. And we'll try to deploy our website as if it were those years, without all the tools we have now!
 
 If you have any ideas for the title, let me know! For now, I thought of "How to deploy your site, but it's the early 2000s."
  
-Do you need a ride? :wink:
+Do you need a ride? 😉
 
 ![DeLorean](DeLorean.png) 
 

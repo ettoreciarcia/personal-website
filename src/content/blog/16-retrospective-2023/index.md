@@ -1,10 +1,12 @@
 ---
 title: Retrospective on 2023 and Resolution for 2024
 date: 2023-12-26
-summary: A summary of what happened in 2023 and my goals for 2024
+summary: A summary of what happened in 2023 and my goals for 2024.
 category: Personal
 tags:
+  - Personal
   - Just Chatting
+  - Retrospective
 image: ./featured.jpg
 ---
 
@@ -29,31 +31,31 @@ I've learned some Golang, set up a few pipelines, but I haven't written my first
 For 2023, I had decided to pursue the following certifications:
 
 1. Certified Kubernetes Administrator [DONE]
-2. AWS DevOps Professional (Ended up taking the AWS Solution Architect Associate) [DONE]
-3. Terraform Associate Certification [DONE]"
+2. AWS DevOps Professional (Ended up taking the AWS Solutions Architect Associate) [DONE]
+3. Terraform Associate Certification [DONE]
 
 <!-- ![certifications](collage.png) -->
 
 ### Events
 
-One of the goals for 2023 was to participate in more events
+One of the goals for 2023 was to participate in more events.
 
-Sono stato presente a:
+I attended:
 
 
 1. AWS Immersion Webinar (Epsilon S.r.l.) as a speaker, where I presented a [talk on Elastic Kubernetes Service](https://www.youtube.com/watch?v=9oAn1c9I078&t=5543s) (30/03/2023).
-2. [Golang Meetup Napoli](https://community.cncf.io/events/details/cncf-napoli-presents-how-to-extend-kubernetes-please-welcome-the-operator-pattern/) as an attendee, enjoying a talk on Kubernetes operators by Paolo Patierno and Domenico Francesco Buscino
+2. [Golang Meetup Napoli](https://community.cncf.io/events/details/cncf-napoli-presents-how-to-extend-kubernetes-please-welcome-the-operator-pattern/) as an attendee, enjoying a talk on Kubernetes operators by Paolo Patierno and Domenico Francesco Buscino.
 3. [Kubernetes Community Day Italy](https://community.cncf.io/events/details/cncf-kcd-italy-presents-kubernetes-community-days-italy-2023/) as an attendee.
 4. ContainerDay as an attendee.
 5. DevSecOps Day as an attendee.
-6. Linux Day as a speaker, presenting [a talk titled [Kubernetes, Kubernauts, and Kubeinvaders](https://www.youtube.com/watch?v=1tHkEfbGjgE&t=655s)
+6. Linux Day as a speaker, presenting a talk titled [Kubernetes, Kubernauts, and Kubeinvaders](https://www.youtube.com/watch?v=1tHkEfbGjgE&t=655s).
 
 
 ![linux-day](yaml-guy.png)
 
 ### Blog
 
-One of the goals for 2023 was to publish one article per month on this blog. This goal was also achieved, but it took a lot of effort to deliver an article each month. Here is a list of all the articles written in 2023
+One of the goals for 2023 was to publish one article per month on this blog. This goal was also achieved, but it took a lot of effort to deliver an article each month. Here is a list of all the articles written in 2023:
 
 ![curl-webserver-ns](archive.png)
 
@@ -62,7 +64,7 @@ You can find the complete list at this [link](/publication/)
 
 ### Workout
 
-One of the resolutions for 2023 was to resume training after the shoulder injury at the end of 2022. I recovered from that injury in early April and started working out whenever I could. I won't share the typical 'before' and 'after' photos because I'm embarrassed, but I'll try to provide some numbers from the measurements taken by the nutritionist guiding me in this journey
+One of the resolutions for 2023 was to resume training after the shoulder injury at the end of 2022. I recovered from that injury in early April and started working out whenever I could. I won't share the typical 'before' and 'after' photos because I'm embarrassed, but I'll try to provide some numbers from the measurements taken by the nutritionist guiding me on this journey.
 
 
 | Date       | Weight (kg)   | Lean Mass (kg) | Lean Mass (%) | Fat Mass (kg) | Fat Mass (%) | Muscle Mass (kg) |
@@ -71,7 +73,7 @@ One of the resolutions for 2023 was to resume training after the shoulder injury
 | 25/07/2023 | 78,3   | 69,1             | 88,3            | 9,2               | 11,7             | 38,60                 |
 | 03/10/2023 | 79,1   | 72,1             | 91,2            | 7,0               | 8,8              | 41,55                 |
 
-I achieved these results without obsessively adhering to the diet and working out when I could. From October onwards, it was really challenging to find time for workouts. Unfortunately, I couldn't take additional measurements for 2023. It would have been nice to do another one in December to see the improvements in the last two months
+I achieved these results without obsessively adhering to the diet and working out when I could. From October onwards, it was really challenging to find time for workouts. Unfortunately, I couldn't take additional measurements for 2023. It would have been nice to do another one in December to see the improvements in the last two months.
 
 ## Some considerations for 2023
 
@@ -92,15 +94,15 @@ Kubernetes is one of those topics where the more I study, the more I feel ignora
 
 While Kubernetes stands as the flagship project of the CNCF, it would be "only" an orchestrator without the CNCF tools that revolve around it.
 
-Here, I venture a prediction: the market surrounding CNCF services will continue to grow in 2024, and some of the early cloud adopters will start bringing back some workloads on-premise to reduce the bills they pay to cloud providers. They will do so by either building their own platforms or relying on platforms constructed by others that can be hosted in their data centers
+Here, I venture a prediction: the market surrounding CNCF services will continue to grow in 2024, and some of the early cloud adopters will start bringing back some workloads on-premise to reduce the bills they pay to cloud providers. They will do so by either building their own platforms or relying on platforms constructed by others that can be hosted in their data centers.
 
 ### Certifications
 
-The certifications I have targeted for this 2024 are
+The certifications I have targeted for 2024 are:
 
 - Certified Kubernetes Security Specialist (CKS)
 
-- Certified Kubernetes Developer (CKD)
+- Certified Kubernetes Application Developer (CKAD)
 
 - Prometheus Certified Associate (PCA)
 
@@ -132,4 +134,4 @@ For 2024, I aim to further explore CNCF technologies, attend crucial events and 
 
 The goal is also to write more focused articles on use cases, providing readers with meaningful numbers and benchmarks. 
 
-And let's hope that this is the year of Linux on the Desktop
+And let's hope that this is the year of Linux on the Desktop!

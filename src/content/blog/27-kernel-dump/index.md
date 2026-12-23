@@ -6,6 +6,8 @@ category: Homelab
 tags:
   - Homelab
   - Linux
+  - Kernel
+  - Debugging
 image: ./featured.png
 ---
 

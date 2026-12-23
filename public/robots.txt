@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Saved copies of third-party exam simulator pages, linked from one article: not content of this site.
+Disallow: /killersh-simulations/
 
 Sitemap: https://ettoreciarcia.com/sitemap-index.xml

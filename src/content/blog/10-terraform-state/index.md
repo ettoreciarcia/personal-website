@@ -1,7 +1,7 @@
 ---
-title: "Terraform: local state, remote state on s3 and Terraform Cloud!"
+title: "Terraform: local state, remote state on S3 and Terraform Cloud!"
 date: 2023-07-29
-summary: Three different ways to manage state in Terraform. A comparison of different strategies for managing Terraform state
+summary: A hands-on comparison of three ways to manage Terraform state - local, remote on S3 with DynamoDB locking, and Terraform Cloud.
 category: Cloud & Kubernetes
 tags:
   - Terraform
@@ -36,9 +36,9 @@ Terraform logs information about the resources it has created in a state file. T
 
 [Useful links](https://spacelift.io/blog/terraform-architecture)
 
-### A few words about the Terraform modules we will using
+### A few words about the Terraform modules we will be using
 
-We will create the same infrastructure three times, using four different strategies for managing the state. You will find the code examples inside these folders.
+We will create the same infrastructure three times, using three different strategies for managing the state. You will find the code examples inside these folders.
 
 ```
 .
@@ -57,7 +57,7 @@ Let's install the Terraform version with asdf:
 
 ```asdf install terraform 1.5.5``` 
 
-As of the time of writing this article, version 1.5.5 is the latest stable version
+As of the time of writing this article, version 1.5.5 is the latest stable version.
 
 ### Creating the Infrastructure
 
@@ -96,7 +96,7 @@ You can verify that everything is configured correctly by moving to the folder o
 aws sts get-caller-identity
 ```
 
-You will receive a response with information about the credential you are using
+You will receive a response with information about the credentials you are using:
 
 ```json
 {
@@ -121,7 +121,7 @@ Now is the time to get an overview of the resources we will create
 Some explanations about this command:
 - ```fmt``` Formats our Terraform code for readability.
 - ```validate``` ensures that what we've written is syntactically correct
-- ```-out=terraforn.plan``` ensures that what we are going to apply is exactly what we saw during the plan.
+- ```-out=terraform.plan``` ensures that what we are going to apply is exactly what we saw during the plan.
 
 During the plan and apply operations, you will see a file called  ```.terraform.tfstate.lock.info```
 
@@ -129,7 +129,7 @@ During the plan and apply operations, you will see a file called  ```.terraform.
 {"ID":"11e34ba5-91a8-fe56-0c0d-1f7fc212d1b2","Operation":"OperationTypeApply","Info":"","Who":"vagrant@terraform-article","Version":"1.5.5","Created":"2023-08-19T10:33:49.743801Z","Path":"terraform.tfstate"}
 ```
 
-The Terraform lock file, is used to manage concurrent access and prevent conflicts when multiple users or processes attempt to modify the Terraform state simultaneously. This file contains information about the state lock and helps ensure that state operations (like terraform apply, terraform destroy, etc.) can be safely executed without conflicts.
+The Terraform lock file is used to manage concurrent access and prevent conflicts when multiple users or processes attempt to modify the Terraform state simultaneously. This file contains information about the state lock and helps ensure that state operations (like terraform apply, terraform destroy, etc.) can be safely executed without conflicts.
 
 It's important to note that while Terraform manages state locking, it does not provide distributed locking across multiple machines or environments.
 
@@ -139,7 +139,7 @@ But we have some security issues:
 
 1. **Secrets are stored in plain text in the Terraform state**. This means that if you create a password for an Amazon database using Terraform, it will save that database's password in plain text within the state.
 2. **A local Terraform state is impossible to share**, exposing your infrastructure to the risks of unintentional overwriting and deletion (you cannot lock the state with this bad practice).
-3. **No versioning**: ff the state is not in a repository, it will be overwritten after each apply, and you have no way to recover previous versions. If you push it to Git, you expose yourself to the risk of plain text secrets in the repository.
+3. **No versioning**: If the state is not in a repository, it will be overwritten after each apply, and you have no way to recover previous versions. If you push it to Git, you expose yourself to the risk of plain text secrets in the repository.
 
 ## 2 Remote state using S3 bucket
 
@@ -179,7 +179,7 @@ terraform {
 }
 ```
 
-In this code, the ```bucket``` attribute refers to the S3 bucket where we will store the state, and ```resources``` is the name of the object.
+In this code, the ```bucket``` attribute refers to the S3 bucket where we will store the state, and ```key``` is the name of the object.
 
 Let's initialize our project as usual:
 
@@ -213,7 +213,7 @@ What has changed compared to the previous configuration?
 
 ## 3 Remote state using Terraform Cloud
 
-Terraform Cloud is a managed service offered by HashiCorp that provides a cloud-based environment for collaborating on and managing infrastructure as code (IAC) with Terraform. It serves as a centralized platform for teams to plan, provision, and maintain infrastructure using Terraform. 
+Terraform Cloud is a managed service offered by HashiCorp that provides a cloud-based environment for collaborating on and managing infrastructure as code (IaC) with Terraform. It serves as a centralized platform for teams to plan, provision, and maintain infrastructure using Terraform. 
 
 
 To use Terraform Cloud as the backend for your infrastructure, you need to update the backend configuration as follows:
@@ -299,7 +299,7 @@ Terraform Cloud Free Tier can be used with some limitations compared to its Ente
 
 1. Limited computing power: If, until yesterday, you were using local workers to interact with your infrastructure, you might notice a slower performance when using Terraform Cloud's remote workers. In the Free version of Terraform Cloud, we have only one worker.
 2. The number of users you can create within an organization is limited.
-3. t does not allow the creation of teams.
+3. It does not allow the creation of teams.
 4. Since it doesn't support multiple organizations, it lacks features for cross-organization registry sharing.
 5. In terms of logging, the Free version has significantly fewer features compared to the Enterprise version.
 

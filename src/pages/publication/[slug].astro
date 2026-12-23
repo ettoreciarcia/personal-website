@@ -31,7 +31,7 @@ const jsonLd = [
     headline: post.data.title,
     description: post.data.summary,
     datePublished: post.data.date.toISOString(),
-    dateModified: post.data.updated?.toISOString(),
+    dateModified: (post.data.updated ?? post.data.date).toISOString(),
     inLanguage: 'en',
     articleSection: post.data.category,
     keywords: post.data.tags.join(', '),

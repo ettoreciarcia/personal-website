@@ -76,7 +76,7 @@ So let's try running the same command as before and see what happened
 
 As you can see in this case the hostname was resolved by the DNS server we set up earlier.
 
-### **1.3 Search domains**
+### **1.4 Search domains**
 
 The "search domains" entry in the /etc/resolv.conf file is used to specify a list of domain names that the system should automatically append to any unqualified hostname when attempting to resolve it.
 
@@ -86,12 +86,12 @@ Here's an example to illustrate how the search domains work:
 
 Let's say your /etc/resolv.conf file contains the following entry:
 
-``` search ice-cream.com annamoapijaergelato.com``` 
+``` search ice-cream.com chocolate.com``` 
 
 Now, if you try to resolve the hostname "secco", the system will automatically append the search domains to it, making the resolved names it tries in order:
 
-1. ice-cream.com
-2. chocolate.com
+1. secco.ice-cream.com
+2. secco.chocolate.com
 
 This allows you to access hosts within the "secco.ice-cream.com" and "secco.chocolate.com" domains simply by specifying their short hostnames.
 
@@ -211,10 +211,6 @@ spec:
       targetPort: 80
 ```
 
-Here is a graphical representation of what we have created inside the cluster.
-
-[Insert a picture of Services and pods with Zerocalcare and Secco]
-
 And here are our lovely pods inside the cluster!
 
 ```
@@ -258,7 +254,7 @@ The most deterministic way to reach a pod is through the Service resource that e
 
 Get the IP address of our service with the command
 
-```kubectl get svc -n dns-playgorund```
+```kubectl get svc -n dns-playground```
 
 ```
 NAME          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
@@ -268,13 +264,13 @@ zerocalcare   ClusterIP   10.104.214.95    <none>        80/TCP    37s
 
 And let's try to run the same command as before, but this time replace the pod's IP address with the service's IP:
 
-```kubcetl exec -it zerocalcare-64d8bbfcf8-j2fjf -n dns-playground -- ping 10.101.195.184```
+```kubectl exec -it zerocalcare-64d8bbfcf8-j2fjf -n dns-playground -- ping 10.101.195.184```
 
 This time, we don't receive any pong. Why? Is the service broken? Did we do something wrong?
 
 No, the service is working correctly, but...
 
-The Service has a virtual IP address, and we can't ping it! (Maybe I ll write an article on that in the near future)
+The Service has a virtual IP address, and we can't ping it! (Maybe I'll write an article on that in the near future)
 
 So how can we reach the pod that this service exposes?
 
@@ -418,10 +414,9 @@ Who populated the DNS record for the services that expose our pods inside the DN
 
 ### **4.2 Environment variable mode**
 
-Environment variables
 When a Pod is run on a Node, the kubelet adds a set of environment variables for each active Service. It adds {SVCNAME}_SERVICE_HOST and {SVCNAME}_SERVICE_PORT variables, where the Service name is upper-cased and dashes are converted to underscores.
 
-Let's take a look at zerocalcare's environment variable
+Let's take a look at Zerocalcare's environment variables:
 
 ```
 SECCO_SERVICE_HOST=10.101.195.184
@@ -457,9 +452,9 @@ PWD=/
 ZEROCALCARE_PORT_80_TCP=tcp://10.104.214.95:80
 ```
 
-We can also use environment variable to achieve the same goal we achieved with DNS mode.
+We can also use environment variables to achieve the same goal we achieved with DNS mode.
 
-We can use the wget command on the Secco's Services using the environment variable that the kubelet has set up for us.
+We can use the wget command on Secco's Service using the environment variable that the kubelet has set up for us.
 
 ## **5. Pod-wise solution: managing /etc/hosts file**
 
@@ -525,7 +520,7 @@ Here they are!
 
 ## **6. Cluster-wise solution: Managing DNS entry**
 
-In CoreDNS it's possible to Add an arbitrary entries inside the cluster domain and that way all pods will resolve this entries directly from the DNS without the need to change each and every /etc/hosts file in every pod.
+In CoreDNS it's possible to add arbitrary entries inside the cluster domain and that way all pods will resolve these entries directly from the DNS without the need to change each and every /etc/hosts file in every pod.
 
 Let's change the coredns ConfigMap and add required changes:
 
@@ -568,9 +563,9 @@ Basically we added two things:
 
 The hosts plugin before the kubernetes plugin and used the fallthrough option of the hosts plugin to satisfy our case.
 
-To shed some more lights on the fallthrough option. Any given backend is usually the final word for its zone - it either returns a result, or it returns NXDOMAIN for the query. However, occasionally this is not the desired behavior, so some of the plugin support a fallthrough option. When fallthrough is enabled, instead of returning NXDOMAIN when a record is not found, the plugin will pass the request down the chain. A backend further down the chain then has the opportunity to handle the request and that backend in our case is kubernetes.
+To shed some more light on the fallthrough option. Any given backend is usually the final word for its zone - it either returns a result, or it returns NXDOMAIN for the query. However, occasionally this is not the desired behavior, so some plugins support a fallthrough option. When fallthrough is enabled, instead of returning NXDOMAIN when a record is not found, the plugin will pass the request down the chain. A backend further down the chain then has the opportunity to handle the request and that backend in our case is kubernetes.
 
-Last thing is to Remember to add the customdomains.ddns file to the config-volume for the CoreDNS pod template:
+Last thing: restart CoreDNS so it picks up the new configuration:
 
 ```kubectl rollout restart -n kube-system deployment/coredns```
 

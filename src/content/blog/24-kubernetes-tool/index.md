@@ -5,6 +5,8 @@ summary: Dealing with Kubernetes every day can be a struggle, so let's at least 
 category: Cloud & Kubernetes
 tags:
   - Kubernetes
+  - Developer Experience
+  - CLI
 image: ./featured.png
 ---
 
@@ -36,7 +38,7 @@ disabled = false
 
 I’ve slightly modified mine by removing the user and context to keep the terminal output cleaner and more concise.
 
-Final result
+Final result:
 
 ![starship](../24-kubernetes-tool/starship.png)
 
@@ -46,11 +48,11 @@ Final result
 
 I use the default settings without any special configurations.
 
-To make it your default, add this alias to your ```.bashrc or``` ```.zshrc```
+To make it your default, add this alias to your `.bashrc` or `.zshrc`.
 
 ![kubecolor](../24-kubernetes-tool/kubecolor.png)
 
-Ricorda di aggiungere questo alias al tuo profilo bash/zsh
+Remember to add this alias to your bash/zsh profile:
 
 ```
 alias kubectl="kubecolor"
@@ -58,23 +60,23 @@ alias kubectl="kubecolor"
 
 ## Fubectl
 
-[Fubectl](https://github.com/kubermatic/fubectl) is one of those tools I discovered late and regret not knowing sooner. It provides useful aliases and introduces two incredibly handy commands
+[Fubectl](https://github.com/kubermatic/fubectl) is one of those tools I discovered late and regret not knowing sooner. It provides useful aliases and introduces two incredibly handy commands:
 
 ```kdes```: Lets you interactively choose a pod for kubectl describe, similar to k9s.
 
 ![kdes](../24-kubernetes-tool/kdes.png)
 
-```klog```: Allows you to quickly view logs for a specific pod
+```klog```: Allows you to quickly view logs for a specific pod.
 
 ![klog](../24-kubernetes-tool/klog.png)
 
-```kex``` sh: Provides a quick way to access a shell inside a container
+```kex``` sh: Provides a quick way to access a shell inside a container.
 
 ![kex](../24-kubernetes-tool/kex.png)
 
 ### Important Note: Fixing Fubectl on Zsh
 
-To get Fubectl working correctly with Zsh, I had to modify my shell configuration. If you’re using Zsh, you might need to do the same. Here are the necessary changes
+To get Fubectl working correctly with Zsh, I had to modify my shell configuration. If you’re using Zsh, you might need to do the same. Here are the necessary changes:
 
 ```shell
 #complete -o default -F __start_kubectl k # line removed
@@ -94,7 +96,7 @@ complete -o default -F __start_kubectl k #line added
 
 While not exactly a tool, enabling autocompletion for kubectl can significantly improve your efficiency. If you’re using Fubectl, no additional configuration is needed.
 
-To set up autocompletion manually, follow the [official documentation](https://kubernetes.io/docs/reference/kubectl/quick-reference/#kubectl-autocomplete)
+To set up autocompletion manually, follow the [official documentation](https://kubernetes.io/docs/reference/kubectl/quick-reference/#kubectl-autocomplete).
 
 ## Stern
 

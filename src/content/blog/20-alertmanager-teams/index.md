@@ -1,13 +1,14 @@
 ---
-title: The native integration between Alert Manager and Microsoft Teams
+title: The native integration between Alertmanager and Microsoft Teams
 date: 2024-04-26
-summary: Prom2Teams is dead. Long live Prom2Teams. Native integration between Alert Manager and Microsoft Teams.
+summary: Prom2Teams is dead. Long live Prom2Teams. Native integration between Alertmanager and Microsoft Teams.
 category: Cloud & Kubernetes
 tags:
   - Monitoring
   - How To
   - Kubernetes
-  - Alert Manager
+  - Prometheus
+  - Alertmanager
 image: ./featured.jpg
 ---
 
@@ -15,13 +16,13 @@ image: ./featured.jpg
 
 You needed to send alerts from your Kubernetes cluster to Microsoft Teams.
 
-When setting up alerting, Alert Manager did not support Microsoft Teams among the receivers, so a third-party product (prom2teams) was used instead.
+When setting up alerting, Alertmanager did not support Microsoft Teams among the receivers, so a third-party product (prom2teams) was used instead.
 
-With this [Pull Request](https://github.com/prometheus/alertmanager/pull/3324) Alert Manager has added Teams to the receiver.
+With this [Pull Request](https://github.com/prometheus/alertmanager/pull/3324) Alertmanager has added Teams to the receivers.
 
-The Version of Alert Manager to which this feature has been added: **0.26.0 / 2023-08-23** [Link](https://github.com/prometheus/alertmanager/releases/tag/v0.26.0)
+The version of Alertmanager to which this feature has been added: **0.26.0 / 2023-08-23** [Link](https://github.com/prometheus/alertmanager/releases/tag/v0.26.0)
 
-Let's say we have a Kubernetes cluster that until recently was using Prom2Teams to compensate for the lack of native integration between Alert Manager and Microsoft Teams.
+Let's say we have a Kubernetes cluster that until recently was using Prom2Teams to compensate for the lack of native integration between Alertmanager and Microsoft Teams.
 
 What is Prom2Teams?
 
@@ -46,7 +47,7 @@ You'll find everything you need inside the folder "alert-manager-integration-mst
 You may have noticed there's a file named .env-example containing two environment variables. In my case, I used two different webhooks for testing. If you use the same webhook, remember to change the variables in the project accordingly. Insert your webhooks inside the .env-example file and rename it to .env.
 
 
-You'll find everything you need to create the webhooks at this [link](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook)
+You'll find everything you need to create the webhooks at this [link](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook).
 
 Then, use the command:
 
@@ -121,11 +122,11 @@ kubectl get pods -A
 ```
 
 
-You should see some friendly pods created in a namespace called "monitoring"
+You should see some friendly pods created in a namespace called "monitoring".
 
-## 2 Let's test the old integration between Alert Manager and Prom2Teams
+## 2 Let's test the old integration between Alertmanager and Prom2Teams
 
-Before proceeding, let's create a new object for the AlertManagerConfig CRD that defines how to send notifications from AlertManager to Prom2Teams. In our case, we'll use a very basic configuration.
+Before proceeding, let's create a new object for the AlertmanagerConfig CRD that defines how to send notifications from Alertmanager to Prom2Teams. In our case, we'll use a very basic configuration.
 
 ```yaml
 ---
@@ -160,7 +161,7 @@ We can do this by using the web service provided by Prom2Teams, forwarding the c
 kubectl port-forward -n monitoring svc/prom2teams 8089
 ```
 
-Now we should be able to reach the internal ClusterIP service within the Cluster that exposes the Prom2Teams pods
+Now we should be able to reach the internal ClusterIP service within the Cluster that exposes the Prom2Teams pods.
 
 Visiting the page **http://localhost:8089**
 
@@ -203,13 +204,13 @@ And from here, we can create a fake alert using the following body:
 ```
 
 
-Now you should see the alert firing on Alert Manager and then receive the corresponding notification on the Microsoft Teams channel where you entered the webhook!
+Now you should see the alert firing on Alertmanager and then receive the corresponding notification on the Microsoft Teams channel where you entered the webhook!
 
 ## 3 Native integration
 
-But now there's native integration for Microsoft Teams among the AlertManager receivers! This will allow us to remove the prom2teams intermediary.
+But now there's native integration for Microsoft Teams among the Alertmanager receivers! This will allow us to remove the prom2teams intermediary.
 
-Here's an example of an AlertManagerConfig CRD to configure the reception of alerts without the need to forward them to prom2teams first.
+Here's an example of an AlertmanagerConfig CRD to configure the reception of alerts without the need to forward them to prom2teams first.
 
 
 ```yaml
@@ -261,7 +262,7 @@ In our case, the command would simply be:
 make delete-prom2teams
 ```
 
-In your environments, this phase will depend on how you installed Prom2Teams
+In your environments, this phase will depend on how you installed Prom2Teams.
 
 We can remove our PoC cluster with the command:
 
@@ -271,7 +272,7 @@ make delete-cluster
 
 ## 5 Conclusions
 
-In this article, we removed a third-party component that allowed us to integrate AlertManager with the previously unsupported notification receiving system.
+In this article, we removed a third-party component that allowed us to integrate Alertmanager with the previously unsupported notification receiving system.
 
 A huge thanks goes to the creators of Prom2Teams, who for all these years enabled us to receive notifications about the health status of Kubernetes clusters within Microsoft Teams (I'm glad to use Slack for work).
 
@@ -281,7 +282,7 @@ Prom2Teams is dead. Long live Prom2Teams!
 
 ## 6 Useful Links
 
-- [MS Teams Receiver in AlertManager](https://prometheus.io/docs/alerting/latest/configuration/#receiver)
+- [MS Teams Receiver in Alertmanager](https://prometheus.io/docs/alerting/latest/configuration/#receiver)
 
 - [Prom2Teams Project](https://github.com/idealista/prom2teams)
 

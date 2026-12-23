@@ -1,7 +1,7 @@
 ---
 title: How to deploy your own website on AWS with Terraform and GitHub Actions!
 date: 2023-01-01
-summary: In this article we will build the infrastructure that our site needs by managing site releases with CI/CD pipelines
+summary: Build the AWS infrastructure behind a static website with Terraform and Terraform Cloud, and ship every release through GitHub Actions CI/CD pipelines.
 category: Cloud & Kubernetes
 tags:
   - AWS
@@ -16,8 +16,8 @@ What better topic than what is behind this site?
 
 In this article we will cover the following topics:
 
-1. Setup the infrastructure of our website using Terraform, Terraform Cloud and GitHub Actions 
-2. Setup our website using HUGO and configuring GitHub Actions for CI/CD
+1. Set up the infrastructure of our website using Terraform, Terraform Cloud and GitHub Actions 
+2. Set up our website using HUGO and configure GitHub Actions for CI/CD
 ---
 ## 1. Prerequisites
 
@@ -28,7 +28,7 @@ In this article we will cover the following topics:
 Let's begin!
 
 ---
-## 2. Setup the infrastructure of our website using Terraform, Terraform Cloud and GitHub Actions
+## 2. Set up the infrastructure of our website using Terraform, Terraform Cloud and GitHub Actions
 
 
 Why should we use all these tools? Couldn't we just do some *Click Ops* and build what we needed directly from the AWS interface?
@@ -39,7 +39,7 @@ If I wanted to do things wrong I could host my website on a Raspberry Pi.
 But we are Cloud Engineers, we like to **scale**. Right?
 
 
-Let's try to spend a few words to describe the goals I wanted to achieve and the choices I made to achieve them
+Let's try to spend a few words to describe the goals I wanted to achieve and the choices I made to achieve them.
 
 ### 2.1 Infrastructure as Code (IaC) -> Terraform
 
@@ -56,13 +56,13 @@ Here you will find the repository that contains the Terraform code for this proj
 
 ![architecture](infrastructure.png)
 
-The repository is public, you can clone it using the command
+The repository is public, you can clone it using the command:
 
 ```shell
 git clone https://github.com/ettoreciarcia/personal-website-iac.git
 ```
 
-The Terraform project has this structure
+The Terraform project has this structure:
 
 ```shell
 .
@@ -83,7 +83,7 @@ The Terraform project has this structure
 
 ```
 
-If you want to use this code remember to change the values ​​of the variables inside the file ```personal-website.auto.tfvars```. Specifically, you will need to set the following values
+If you want to use this code remember to change the values ​​of the variables inside the file ```personal-website.auto.tfvars```. Specifically, you will need to set the following values:
 
 ```hcl
 region              = "YOUR_REGION"
@@ -95,25 +95,25 @@ domain_name         = "YOUR_DOMAIN_NAME"
 route53_zone_id     = "YOUR_ROUTE_53_ZONE_ID"
 ```
 
-This Terraform code does not create the domain name on Route53 and the ACM, I had already created these two resources previously and I limited myself to inserting them into the project as input variables (*route53_zone_id* and *acm_certificate_arn*)
+This Terraform code does not create the domain name on Route53 and the ACM, I had already created these two resources previously and I limited myself to inserting them into the project as input variables (*route53_zone_id* and *acm_certificate_arn*).
 
-You can make sure the configuration is ok by moving to root path in folder and running 
+You can make sure the configuration is ok by moving to the root folder of the project and running: 
 
 ```terraform init```
 
 ```terraform validate```
 
-At this point you might be tempted to set up terraform locally and run a ```terraform apply``` with local state management. 
+At this point you might be tempted to set up Terraform locally and run a ```terraform apply``` with local state management. 
 
 
 But why do it? If everyone on a team worked with local state, **chaos would reign**.
 
 ### 2.3 Terraform Cloud
 
-In this phase we will go one step further because we will not manage the status of our Terraform project locally, but we will use **Terraform Cloud**, a web-based application that provides collaboration, governance, and automation features for teams using Terraform. It is designed to make it easier to use Terraform in a collaborative environment by providing features such as remote state management, version control, and a private module registry.
+In this phase we will go one step further because we will not manage the state of our Terraform project locally, but we will use **Terraform Cloud**, a web-based application that provides collaboration, governance, and automation features for teams using Terraform. It is designed to make it easier to use Terraform in a collaborative environment by providing features such as remote state management, version control, and a private module registry.
 
 
-If you don't have a Terraform Cloud account yet, you can sign up [here](https://app.terraform.io/session)
+If you don't have a Terraform Cloud account yet, you can sign up [here](https://app.terraform.io/session).
 
 Then you can create your first workspace! 
 
@@ -132,33 +132,33 @@ We're done on Terraform Cloud!
 
 ### 2.4 Continuous Integration/Continuous Deployment (CI/CD) -> GitHub Actions
 
-Here the choice was almost forced as my IaC repository is on GitHub and I have a Premium account which gives me access to free minutes of calculation using GH Actions.
+Here the choice was almost forced as my IaC repository is on GitHub and I have a Premium account which gives me access to free compute minutes on GitHub Actions.
 Automating Terraform with CI/CD enforces configuration best practices, promotes collaboration and automates the Terraform workflow.
 
 
 Maybe the benefits of using Terraform Cloud and GitHub Actions at the same time aren't apparent in this project because I'm the only one working on it, or if you try to replicate my infrastructure you'll be the only one working on it.
 
-But trust me, in case multiple people from the same team or even different teams are working on the same Terraform project, these additions are almost a must have
+But trust me, in case multiple people from the same team or even different teams are working on the same Terraform project, these additions are almost a must-have.
 
-At this point you can fork my [repository](https://github.com/ettoreciarcia/personal-website-iac) and import the token created in the previous step
+At this point you can fork my [repository](https://github.com/ettoreciarcia/personal-website-iac) and import the token created in the previous step.
 
 <video class="gif-video" src="/media/01-how-to-deploy-your-website/import-token.mp4" poster="/media/01-how-to-deploy-your-website/import-token.jpg" width="1600" height="1196" muted loop playsinline preload="none" aria-label="import-token"></video>
 
 
-This is what happens when your freshly baked code arrives on this repository
+This is what happens when your freshly baked code arrives on this repository:
 
 ![flow-terraform](flow.png)
 
 
 Now you can try working on a new branch and then make a Pull Request and see the flow of GitHub Actions!
 
-Start by creating a new branch in *personal-website-iac* running
+Start by creating a new branch in *personal-website-iac* running:
 
 ```shell
 git checkout -b bucket-branch
 ```
 
-Assuming you want to create a new bucket, you can add the following code to your repository. in file ```modules/infra/main.tf```
+Assuming you want to create a new bucket, you can add the following code to your repository in the file ```modules/infra/main.tf```:
 
 ```hcl
 resource "aws_s3_bucket" "bucket_gh_actions" {
@@ -170,12 +170,12 @@ You can push your code to the newly created branch and open a Pull Request!
 
 <video class="gif-video" src="/media/01-how-to-deploy-your-website/PR.mp4" poster="/media/01-how-to-deploy-your-website/PR.jpg" width="1200" height="778" muted loop playsinline preload="none" aria-label="PR"></video>
 
-As you can see the GitHub Actions were activated when we created the PR and a preliminary check was performed on the code involved in the PR
+As you can see the GitHub Actions were activated when we created the PR and a preliminary check was performed on the code involved in the PR.
 
 ![pr-after](pr-after.png)
 
 
-They performed the following operations
+They performed the following operations:
 
 - Code Format and Style
 - Run ```Terraform init```
@@ -195,21 +195,21 @@ The output of the plan is in line with what we expected, so we can proceed with 
 Here we are! Our changes have finally arrived on AWS, our bucket has been created!
 
 ---
-## 3 Setup our website using HUGO and configuring GitHub Actions for CI/CD
+## 3. Set up our website using HUGO and configure GitHub Actions for CI/CD
 
 ### 3.1 Application Code Repository
 
 Hugo is a fast and modern static site generator written in Go.
 
-You can clone my website code using
+You can clone my website code using:
 ```shell
 git clone https://github.com/ettoreciarcia/personal-website-hugo.git
 ```
 In this phase we will deploy our website on the infrastructure created in the previous point.
 What do we need? The infrastructure is already in place, all that remains is to create the pipeline for automatic deployment.
 
-### 3.2 Authenticate github actions against AWS
-The GitHub Actions will make API calls to AWS, in particular on our s3 bucket and on the CDN to invalidate its cache. To carry out this operation they will therefore have to authenticate themselves.
+### 3.2 Authenticate GitHub Actions against AWS
+The GitHub Actions will make API calls to AWS, in particular on our S3 bucket and on the CDN to invalidate its cache. To carry out this operation they will therefore have to authenticate themselves.
 
 In the previous point, within the security module, we created:
 - A user
@@ -218,7 +218,7 @@ resource "aws_iam_user" "github_actions" {
   name = "github-actions-${local.application_name}-${local.environment}"
 }
 ```
-- A policy for this user whuch grants this user all privileges on only the affected bucket and the powers to invalidate the CDN serving this bucket
+- A policy for this user which grants all privileges on the affected bucket only, and the permission to invalidate the CDN serving this bucket
 ```hcl
 resource "aws_iam_policy" "github_actions_policy" {
   name = "${local.application_name}-${local.environment}-github-actions-policy"
@@ -249,7 +249,7 @@ POLICY
 }
 ```
 
-then we attacched this policy to our users
+- Then we attached this policy to our user
 ```hcl
 resource "aws_iam_user_policy_attachment" "github_actions_policy_attachment" {
   user       = aws_iam_user.github_actions.name
@@ -257,8 +257,8 @@ resource "aws_iam_user_policy_attachment" "github_actions_policy_attachment" {
 }
 ```
 
-Now we can generate *AWS_ACCESS_KEY* and *AWS_SECRET_ACCESS_KEY* from AWS console and insert this value in GitHub Action secret in our applicaiton repository.
-We also need to configure *BUCKET_NAME* and *DISTRIBUTION*
+Now we can generate *AWS_ACCESS_KEY* and *AWS_SECRET_ACCESS_KEY* from the AWS console and insert these values as GitHub Actions secrets in our application repository.
+We also need to configure *BUCKET_NAME* and *DISTRIBUTION*.
 
 ### 3.3 GitHub Actions Configuration
 
@@ -334,21 +334,21 @@ The total costs of the infrastructure:
 -  $ 0.50 per month 
 -  $ 12 per year for the purchase of the *ettoreciarcia.com* domain.
 
-The total annual cost is approximately $18
+The total annual cost is approximately $18.
 
-To these must be added the taxes which bring us to $22.14
+To these must be added the taxes which bring us to $22.14.
 
-I know there are cheaper solutions (Sometimes even free) that allow you to host static websites, but in this case my goal was to have fun with AWS during the Christmas holidays
+I know there are cheaper solutions (sometimes even free) that allow you to host static websites, but in this case my goal was to have fun with AWS during the Christmas holidays.
 
 ___
 ## 5. Conclusion
 
 Today I presented my solution, my Terraform code and some automation.
 
-This is also my first official "technical" article on this blog. I am very excited
+This is also my first official "technical" article on this blog. I am very excited!
 
 If you have followed me here I hope that what you have read has been useful to you!
-If you see errors and have more elegant solutions than the one I proposed, don't hesitate to contact me on Linkedin or by mail 
+If you see errors and have more elegant solutions than the one I proposed, don't hesitate to contact me on LinkedIn or by email.
 
 ___
 ## 6. Useful links

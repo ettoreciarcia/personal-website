@@ -33,7 +33,7 @@ for (const [dir, prefix] of [['blog', 'publication'], ['talks', 'event']]) {
   }
 }
 // Pages marked noindex in their <Base> must not be advertised in the sitemap either.
-const NOINDEX = [/\/search\/$/, /\/tags\//, /\/404\/?$/];
+const NOINDEX = [/\/search\/$/, /\/tags\//, /\/404\/?$/, /\/certification\//];
 
 export default defineConfig({
   site: 'https://ettoreciarcia.com',

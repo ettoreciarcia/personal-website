@@ -1,11 +1,12 @@
 ---
 title: Retrospective on 2022 and Resolution for 2023
 date: 2022-12-27
-summary: Retrospective on 2022 and Resolution for 2023
+summary: Looking back at my 2022 goals (a new job at Epsilon, the CyberHackademy, a blog) and setting my resolutions for 2023.
 category: Personal
 tags:
   - Personal
   - Just Chatting
+  - Retrospective
 image: ./featured.png
 ---
 
@@ -23,13 +24,13 @@ A year ago I was about to finish my studies at the CyberHackademy, a cybersecuri
 I was almost quitting the IT world after my very bad experience at Evil Corp (Maybe I'll look into this topic in the future), then came the CyberHackademy.
 There I rediscovered the pleasure of sitting in front of a terminal looking at the shell. I had amazing mentors and met really good people.
 
-The partner company of the cyberhackademy had offered me a contract, good money. I declined them.
+The partner company of the CyberHackademy had offered me a contract, good money. I declined it.
 You must be wondering why I turned down that money.
-Because after leaving Evil Corp I received continuous contacts from recruiters on Linkedin for **that type** of consultancy.
+Because after leaving Evil Corp I received continuous contacts from recruiters on LinkedIn for **that type** of consultancy.
 When I left Evil Corp I promised myself that I would never get into a situation like this again in my life.  
 And those offerings reeked of Evil Corp, but with more money. And it's not about money.
 
-So a little over a year ago, I was worried about my job situation. Let me explain: I have no problem finding a job in IT (in 2022 I received more than 130 messages from recruiters on Linkedin), my fear was of ending up in **that type** of consultancy again.
+So a little over a year ago, I was worried about my job situation. Let me explain: I have no problem finding a job in IT (in 2022 I received more than 130 messages from recruiters on LinkedIn), my fear was of ending up in **that type** of consultancy again.
 
 Then I met Epsilon, a life changer.
 
@@ -56,7 +57,7 @@ I made the mistake of not scheduling my exam date, so I practiced some mock exam
 I have partially achieved this goal. I wrote articles on various platforms, but I didn't publish them all.
 The year isn't over yet and I'm writing on this blog. Can I consider it a success? :)
 
-- [x] **Getting to the finish line of the cyberhackademy**
+- [x] **Getting to the finish line of the CyberHackademy**
 
 I did it! [Here](https://www.youtube.com/watch?v=DDVL2ZiZcyg) you can find my presentation. I was terrified of going on stage, now I would gladly do it again :D
 
@@ -68,36 +69,35 @@ In addition to this, I spent about eighty days in Naples, sleeping there for 40 
 
 - [ ] **Get my degree in Computer Science**
 
-Totally failed. I never tried an exam this year.
-I never tried an exam this year. I just participated in an activity that took me 3 days to validate 3 credits. 
+Totally failed. I never tried an exam this year. I just participated in an activity that took me 3 days to validate 3 credits. 
 I'm still 21 credits away from my graduate degree, out of 180.
-So I achieved a 3/24, with an overall of 159/180 for my degree
+So I achieved a 3/24, with an overall of 159/180 for my degree.
 
 ### And what will be my goals for this 2023?
 
 - **I want to continue working on the technologies that interest me, trying to go deeper and deeper**
 
-I would like to learn Go, write my first Kubernetes operator and improve my IaaC and pipeline skills
+I would like to learn Go, write my first Kubernetes operator and improve my IaC and pipeline skills.
 
 - **I want to improve my English**
 
-The goal for the end of the year is to understand and be understood by others when you talk about non-technical topics
+The goal for the end of the year is to understand and be understood by others when I talk about non-technical topics.
 
 - **I want to workout regularly**
 
-This goal is the same, I hope I don't get injured this year
+This goal is the same, I hope I don't get injured this year.
 
 - **I want to take some certifications**
 
-The plan is to take AWS Devops Professional and the CKA. If there is time left I would also like to take some Hashicorp certifications (Terraform maybe)
+The plan is to take AWS DevOps Professional and the CKA. If there is time left I would also like to take some HashiCorp certifications (Terraform maybe).
 
 - **I want to go back on stage**
 
-I would like to participate in some face-to-face event as a speaker talking about Kubernetes or Terraform
+I would like to participate in some face-to-face event as a speaker talking about Kubernetes or Terraform.
 
 - **I want to publish at least one article a month on this blog**
 
-I would talk about the topics that interest me, they don't necessarily have to be technical articles
+I would talk about the topics that interest me, they don't necessarily have to be technical articles.
 
 ### Conclusions
 

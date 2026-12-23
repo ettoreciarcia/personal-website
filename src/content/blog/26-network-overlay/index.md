@@ -6,16 +6,19 @@ category: Homelab
 tags:
   - Homelab
   - Networking
+  - Headscale
+  - Docker
+  - How To
 image: ./featured.png
 ---
 
 ## Intro
 
-This article is based on the technical script written for Morrolinux's YouTube channel. You can find the video here [La VPN Open Source che buca le reti: letteralmente](https://www.youtube.com/watch?v=QMwHKCcOgGQ&t=583s)
+This article is based on the technical script written for Morrolinux's YouTube channel. You can find the video here: [La VPN Open Source che buca le reti: letteralmente](https://www.youtube.com/watch?v=QMwHKCcOgGQ&t=583s)
 
 ![youtube-cover](cover.png)
 
-I previously wrote a similar article in the past about Tailscale and Headscale: [How to setup an Headscale server for free on AWS via Terraform and Ansible](/publication/08-network-overlay/). 
+I previously wrote a similar article about Tailscale and Headscale: [How to set up a Headscale server for free on AWS via Terraform and Ansible](/publication/08-network-overlay/). 
 
 You can think of this one as an updated and improved version of that (which, by the way, is still one of the most read posts on my blog).
 
@@ -25,18 +28,16 @@ The main differences are:
 2. Added a web UI to mimic the Tailscale experience as closely as possible
 3. No provisioning modules for AWS infrastructure this time (got lazy, sorry)
 
-## 2. What is Tailscale (recap)
+## 1. What is Tailscale (recap)
 
-It's service built on top of WireGuard that automates the boring stuff: VPN setup, key management, and network configuration... but there's more!
+It's a service built on top of WireGuard that automates the boring stuff: VPN setup, key management, and network configuration... but there's more!
 
-Tailscale eliminates the need for port forwarding. You install the client, log in (Google/Github/Microsoft supported), and boom, the device joins your private network.
-
-Here's a quick explanation of how it works
+Tailscale eliminates the need for port forwarding. You install the client, log in (Google/GitHub/Microsoft supported), and boom, the device joins your private network.
 
 
-## 3. Traditional VPN vs Mesh VPN
+## 2. Traditional VPN vs Mesh VPN
 
-In a traditional "hub-and-spoke" VPN setup, all devices connect to a central hub. All communication passes through it. Think of it like a switchboard,  everything must go through the same point, creating a bottleneck.
+In a traditional "hub-and-spoke" VPN setup, all devices connect to a central hub. All communication passes through it. Think of it like a switchboard, everything must go through the same point, creating a bottleneck.
 
 ![vpn-classica](traditionalVPN.webp)
 
@@ -47,17 +48,17 @@ This is called a "Mesh VPN."
 ![tailnet](tailscale.webp)
 
 
-Technically, there is still a central server, but it doesn't carry traffic, it only coordinates connections using NAT traversal techniques like STUN and fallback relays via DERP ((Designated Encrypted Relay for Packets))
+Technically, there is still a central server, but it doesn't carry traffic, it only coordinates connections using NAT traversal techniques like STUN and fallback relays via DERP (Designated Encrypted Relay for Packets).
 
 The result is a VPN that behaves like a local LAN, most devices communicate peer-to-peer.
 
-## 4. Headscale: Self-Hosted Tailscale Server (Open Source)
+## 3. Headscale: Self-Hosted Tailscale Server (Open Source)
 
 But here's the catch:
 
 The traffic is peer-to-peer, but the coordination server? It's proprietary and hosted by Tailscale.
 
-Also, free Tailscale accounts are limited  (up to 3 users per network, then you pay).
+Also, free Tailscale accounts are limited (up to 3 users per network, then you pay).
 
 ![tailscale-subscription](tailscale-subscription.png)
 
@@ -65,9 +66,9 @@ This is where Headscale enters the scene: a self-hosted implementation of Tailsc
 
 Same client (Tailscale), but the server is under your control.
 
-## 5. Install Headscale with Docker on Your VPS (Setup Guide)
+## 4. Install Headscale with Docker on Your VPS (Setup Guide)
 
-With open-source, there's no out-of-the-box solution. Let’s walk through the setup
+With open-source, there's no out-of-the-box solution. Let’s walk through the setup.
 
 
 ### Container Setup
@@ -80,7 +81,7 @@ cd ./headscale
 ```
 
 
-Edit config.yaml
+Edit config.yaml:
 
 ```shell
 server_url: http://0.0.0.0:8080 #REDACTED
@@ -105,7 +106,7 @@ services:
     command: serve
 ```
 
-Start the container
+Start the container:
 
 ```shell
 docker compose up -d
@@ -125,11 +126,11 @@ docker exec -it headscale headscale users create morrolinux
 
 ### Add a domain (optional)
 
-Remember to map the domain's public IP address to your DNS record
+Remember to map the domain's public IP address to your DNS record.
 
 ### Add Hosts to the Headscale Network
 
-Install the Tailscale CLI. On [this page](https://tailscale.com/kb/1031/install-linux) you will find installation steps for different OS
+Install the Tailscale CLI. On [this page](https://tailscale.com/kb/1031/install-linux) you will find installation steps for different operating systems.
 
 In my case:
 
@@ -148,7 +149,7 @@ How can we add hosts to our Headscale's network?
 tailscale up --login-server http://headscale.ettoreciarcia.com:8080
 ```
 
-This command will print out machine key id
+This command will print out the machine key ID:
 
 ```shell
 root@ebpf:/home/hecha# tailscale up --login-server http://headscale.morrolinux.it:8080
@@ -158,7 +159,7 @@ To authenticate, visit:
 	http://0.0.0.0:8080/register/VuW7vroFGIPClakw5tqNfHA8
 ```
 
-In that case, our machine key id is VuW7vroFGIPClakw5tqNfHA8
+In this case, our machine key ID is VuW7vroFGIPClakw5tqNfHA8.
 
 From our Headscale server: 
 
@@ -173,7 +174,7 @@ root@ip-172-31-43-142:/home/ubuntu/headscale# docker exec -it headscale headscal
 Node ebpf registered
 ```
 
-To have a list of registered nodes within the network we can launch this command from our Headscale server
+To have a list of registered nodes within the network we can launch this command from our Headscale server:
 
 ```shell
 root@ip-172-31-43-142:/home/ubuntu/headscale# docker exec -it headscale headscale nodes list
@@ -184,11 +185,11 @@ ID | Hostname | Name | MachineKey | NodeKey | User       | IP addresses         
 
 Which provides us with interesting information such as the hostname of the client that connected, username used for login, date of last access, whether that node is currently connected to the network or not and whether its token has expired.
 
-## 6. Headscale Web UI Setup (headscale-ui)
+## 5. Headscale Web UI Setup (headscale-ui)
 
 CLI is fine, but why not use a UI?
 
-Use [headscale-ui](https://github.com/gurucomputing/headscale-ui) + Caddy as reverse proxy
+Use [headscale-ui](https://github.com/gurucomputing/headscale-ui) + Caddy as a reverse proxy.
 
 
 ```yaml
@@ -261,9 +262,9 @@ docker exec -it headscale headscale apikeys create
 ```
 
 
-## 7. Subnet node router & Exit node
+## 6. Subnet node router & Exit node
 
-### 7.1 Subnet router
+### 6.1 Subnet router
 
 One of the limitations of mesh VPNs like Tailscale is that every device needs to have the client installed in order to join the network.
 
@@ -284,52 +285,51 @@ Then we run Tailscale with the following command:
 tailscale login --login-server http://headscale.morrolinux.it:8080 --advertise-routes=192.168.42.0/24
 ```
 
-And at this point, the route will appear in the control panel of our headscale UI.
-All you need to do is approve it, and all devices on the tailscale network will be able to see and reach that subnet.
+And at this point, the route will appear in the control panel of our Headscale UI.
+All you need to do is approve it, and all devices on the Tailscale network will be able to see and reach that subnet.
 
 ![subnet-router](subnet-router.png)
 
-### 7.2 Exit node
+### 6.2 Exit node
 
 Another fairly common use case: imagine you are traveling, connected to a public Wi-Fi, perhaps that of a hotel or an airport.
 The connection works, but it is insecure, traced and limited.
 And you would like to surf as if you were at home, behind your fiber, perhaps accessing services that only work from there (such as NAS or streaming Italian TV).
 
-Here: this is the use case for an "exit node".
+This is the use case for an "exit node".
 
 Technically it is the same thing as a subnet router, but to reach the entire Internet.
 In practice, you surf, but all the traffic passes through that node, which acts as an exit door to the world.
-Effectively, it works like a classic full-tunnel VPN
+Effectively, it works like a classic full-tunnel VPN.
 
-To configure it, just use this configuration on our exit node during registration
+To configure it, just use this configuration on our exit node during registration:
 
 ```shell
 tailscale up --advertise-exit-node
 ```
 
-At this point the other devices in the tailnet will see that machine as a possible exit. Just enable the use of the exit node on the client
+At this point the other devices in the tailnet will see that machine as a possible exit. Just enable the use of the exit node on the client:
 
 ```shell
 tailscale up --exit-node=<TAILNET_EXIT_NODE_IP>
 ```
 
 
-All we have to do is approve the exit node from our GUI
+All we have to do is approve the exit node from our GUI.
 
 ![exit-node.png](exit-node.png)
 
 
-## 8. Conclusions
+## 7. Conclusions
 
 So… why not just use plain WireGuard?
 
-If you're only connecting one or two machines and can easily configure port forwarding, then sure WireGuard plus a dynamic DNS service might be all you need.
+If you're only connecting one or two machines and can easily configure port forwarding, then sure, WireGuard plus a dynamic DNS service might be all you need.
 
 But if you're dealing with:
 
-multiple devices scattered across different networks,
-
-networks where port forwarding isn’t an option (like CG-NAT or 4G/5G),
+- multiple devices scattered across different networks,
+- networks where port forwarding isn’t an option (like CG-NAT or 4G/5G),
 
 or you just want something that works out of the box and keeps maintenance low, then Headscale is a game changer.
 
