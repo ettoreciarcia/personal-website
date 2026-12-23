@@ -5,95 +5,105 @@
   role: Speaker
 - id: "-2"
   date: November 2025
-  name: KubeconNA
+  name: KubeCon North America
   location: Atlanta
   role: Attendee
 - id: "-1"
   date: October 2025
-  name: Linux Day Day
+  name: Linux Day
   location: Benevento
   role: Speaker
 - id: "0"
   date: October 2024
-  name: DevSecOps Day
-  location: Bologna
-  role: Attendee
+  name: Linux Day
+  location: Benevento
+  role: Speaker
 - id: "1"
   date: October 2024
-  name: Container Day
+  name: DevSecOps Day
   location: Bologna
   role: Attendee
 - id: "2"
   date: October 2024
+  name: Container Day
+  location: Bologna
+  role: Attendee
+- id: "3"
+  date: October 2024
   name: Kubernetes Workshop
   location: Bologna
   role: Speaker
-- id: "3"
+- id: "4"
+  date: October 2024
+  name: Tech Hero
+  location: Rome
+  role: Speaker
+- id: "5"
   date: June 2024
   name: KCD Italy
   location: Bologna
   role: Attendee
-- id: "4"
+- id: "6"
   date: April 2024
   name: Un confronto tra il passato e il futuro dell'IaC
   location: Naples
   role: Attendee
-- id: "5"
+- id: "7"
   date: March 2024
-  name: KubeCon
+  name: KubeCon Europe
   location: Paris
   role: Attendee
-- id: "6"
+- id: "8"
   date: March 2024
   name: Incontro DevOps Italia
   location: Bologna
   role: Attendee
-- id: "7"
+- id: "9"
   date: October 2023
   name: Linux Day
   location: Benevento
   role: Speaker
-- id: "8"
+- id: "10"
   date: October 2023
   name: DevSecOps Day
   location: Bologna
   role: Attendee
-- id: "9"
+- id: "11"
   date: October 2023
   name: Container Day
   location: Bologna
   role: Attendee
-- id: "10"
+- id: "12"
   date: June 2023
   name: KCD Italy
   location: Milan
   role: Attendee
-- id: "11"
+- id: "13"
   date: March 2023
   name: AWS Webinar
   location: Naples
   role: Speaker
-- id: "12"
+- id: "14"
   date: November 2022
-  name: MeetUp Golang
+  name: Meetup Golang
   location: Naples
   role: Attendee
-- id: "13"
+- id: "15"
   date: October 2022
   name: Linux Day
   location: Benevento
   role: Attendee
-- id: "14"
+- id: "16"
   date: September 2022
-  name: MeetUp Kubernetes
+  name: Meetup Kubernetes
   location: Naples
   role: Attendee
-- id: "15"
+- id: "17"
   date: June 2022
   name: AWS Summit
   location: Milan
   role: Attendee
-- id: "16"
+- id: "18"
   date: January 2022
   name: CyberHackademy Graduation
   location: Naples

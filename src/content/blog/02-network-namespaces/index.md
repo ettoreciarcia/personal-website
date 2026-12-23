@@ -1,7 +1,7 @@
 ---
-title: "Networking behind container: network namespaces"
+title: "Networking behind containers: network namespaces"
 date: 2023-02-21
-summary: Containers and Network Namespaces
+summary: How Linux network namespaces isolate containers, and how veth pairs, routes and bridges let them talk to the host and to each other.
 category: Cloud & Kubernetes
 tags:
   - Networking
@@ -13,12 +13,12 @@ image: ./featured.jpg
 ## 0. Introduction and goals
 
 The first time I started a container I wondered how the assignment of container IP addresses worked. This led me to delve into containerization technologies, especially **cgroups** and **network namespaces**.
-In today's article we will see how network namespaces achieve that degree of "isolation" at the network level and how addresses are assigned
+In today's article we will see how network namespaces achieve that degree of "isolation" at the network level and how addresses are assigned.
 
-## 1. Setup our virtual environment
+## 1. Set up our virtual environment
 
-Let's start with the setup of our virtual environment, so we don't compromise the network namespace root of our host machine.
-We will use Vagrant, a tool for working with virtual environments. In simple words: Virtual Machina as a code!
+Let's start with the setup of our virtual environment, so we don't compromise the root network namespace of our host machine.
+We will use Vagrant, a tool for working with virtual environments. In simple words: Virtual Machines as code!
 
 - OSX
 
@@ -41,11 +41,11 @@ vagrant plugin install vagrant-vbguest
 ```shell
 Go buy a USB drive.
 Prepare the newly purchased USB drive as a bootable device for your favorite Linux distribution.
-Remove Windows and install Linux  :heart:
+Remove Windows and install Linux  ❤️
 ```
 
 Now we can provision the virtual machine we're going to work on.
-I have already written a Vagrantfile for you
+I have already written a Vagrantfile for you:
 
 ```ruby
 Vagrant.configure("2") do |config|
@@ -64,42 +64,42 @@ end
 ```
 
 Copy this file to a directory and from that directory run the command ```vagrant up```.
-On first run it takes some time to download the image used for the virtual machine, you can use this time to react to my Kubernetes memes on Linkedin
+On first run it takes some time to download the image used for the virtual machine, you can use this time to react to my Kubernetes memes on LinkedIn.
 
 We can finally ssh into our lab!
 
-```vagrant status``` To see which virtual machines are active
+```vagrant status``` to see which virtual machines are active
 ```vagrant ssh [VM_NAME]``` for our scenario ```vagrant ssh netns-lab```
 
-Once inside, we can take a look at the network interfaces present on our VM
+Once inside, we can take a look at the network interfaces present on our VM:
 
 ![ifconfig](ifconfig.png)
 
 This VM also has an IP address that belongs to our host machine (192.168.0.194), these two instances can communicate.
 
-We can launch a simple web server with this command ```python3 -m http.server 8080```and try to reach it!
+We can launch a simple web server with this command ```python3 -m http.server 8080``` and try to reach it!
 
 ![curl.png](curl.png)
 
-Everything ok until now we can reach because our web server because we are in the root network namespace
+Everything is OK so far: we can reach our web server because we are in the root network namespace.
 
 ## 2. What is a network namespace
 
 A network namespace is a logical copy of the network stack from the host system. Network namespaces are useful for setting up containers or virtual environments. Each namespace has its own IP addresses, network interfaces, routing tables, and so forth. The default or global namespace is the one in which the host system physical interfaces exist.
 
-Let's a new network namespace
+Let's create a new network namespace:
 
 ```sudo ip netns add blue_ns```
 
-And we check that the creation was successful
+And check that the creation was successful:
 
 ```sudo ip netns list```
 
-We can take a look inside *blue_ns*
+We can take a look inside *blue_ns*:
 
 ```sudo ip netns exec blue_ns ifconfig```
 
-and we realize that this network namespace is empty! Let's at least create the loopback interface to ping itself
+and we realize that this network namespace is empty! Let's at least bring up the loopback interface so it can ping itself:
 
 ```sudo ip netns exec blue_ns ip link set dev lo up```
 
@@ -107,15 +107,15 @@ and we realize that this network namespace is empty! Let's at least create the l
 
 We can even ping the loopback interface from our network namespace!
 
-```sudo ip netns exec blues_ns ping 127.0.0.1```
+```sudo ip netns exec blue_ns ping 127.0.0.1```
 
 ![ping-netns](ping-netns.png)
 
-And we can of course create our webserver inside the **blue_ns** namespace
+And we can of course create our web server inside the **blue_ns** namespace:
 
 ```sudo ip netns exec blue_ns python3 -m http.server 8080```
 
-and check that our Python web server is up & running
+and check that our Python web server is up & running:
 
 ```sudo ip netns exec blue_ns curl localhost:8080```
 
@@ -126,20 +126,21 @@ The answer is **Virtual Ethernet devices!**
 
 ## 3. What is a Virtual Ethernet device (veth) and why we need it
 
-The VETH (virtual Ethernet) device is a local Ethernet tunnel. Devices are created in pairs, as shown in the diagram below
+The VETH (virtual Ethernet) device is a local Ethernet tunnel. Devices are created in pairs, as shown in the diagram below.
 
 Packets transmitted on one device in the pair are immediately received on the other device. When either device is down, the link state of the pair is down.
 
 ![veth](veth.png)
 
-Veth device pairs are useful for combining the network facilities of the kernel together in interesting ways. A particularly interesting use case is to place one end of a veth pair in one network namespace and the other end in another network namespace, thus allowing communication between network namespaces
+Veth device pairs are useful for combining the network facilities of the kernel together in interesting ways. A particularly interesting use case is to place one end of a veth pair in one network namespace and the other end in another network namespace, thus allowing communication between network namespaces.
+
 ## 4. Communications between root namespace and blue_ns
 
 Let's try to connect our host namespace to the *blue_ns* we just created using a veth pair!
 
-```sudo ip link add dev veth_root type veth peer name veth_ns_blue```
+```sudo ip link add dev veth_root_ns type veth peer name veth_blue_ns```
 
-And we can list our veth 
+And we can list our veth pair:
 
 ```ip link list```
 
@@ -147,11 +148,11 @@ And we can list our veth
 
 As you can see our veth pair is down.
 
-Start up the veth *root_rs* 
+Start up *veth_root_ns*:
 
 ```sudo ip link set dev veth_root_ns up```
 
-And we can then start up and move the other termination of veth to *blue_ns* 
+And we can then start up and move the other end of the veth pair to *blue_ns*:
 
 ```sudo ip link set veth_blue_ns netns blue_ns```
 
@@ -163,11 +164,11 @@ We can finally see our veth in *blue_ns*.
 
 ![veth_blue_ns](veth-blue-ns.png)
 
-Well! Now we just have to assign virtual IP addresses to the terminations of our veth pair to enable communication between the two namespaces
+Well! Now we just have to assign virtual IP addresses to the ends of our veth pair to enable communication between the two namespaces:
 
 ```sudo ip address add 10.0.0.1/24 dev veth_root_ns```
 
-```sudo ip netns exec blue_ns ip addredd add 10.0.0.2/24 dev veth_blue_ns```
+```sudo ip netns exec blue_ns ip address add 10.0.0.2/24 dev veth_blue_ns```
 
 This is our scenario:
 
@@ -177,29 +178,29 @@ We can finally reach the web server in the root namespace from blue_ns and vice 
 
 ![viceversa](viceversa.png)
 
-## 5. Communication between blue namespace and host (via host's ip)
+## 5. Communication between blue namespace and host (via host's IP)
 
-If from the *blue_ns* we try to reach the web server running in the root namespace using the host's ip address as an endpoint, we will not be able to reach it.
+If from the *blue_ns* we try to reach the web server running in the root namespace using the host's IP address as an endpoint, we will not be able to reach it.
 
-This happens because the *blue_ns* doesn't know how to reach the subnet where the ip address of our host is located.
+This happens because the *blue_ns* doesn't know how to reach the subnet where the IP address of our host is located.
 
 We need to add a route to *blue_ns*! 
 
-First let's look at the route table of our *blue_ns*
+First let's look at the route table of our *blue_ns*:
 
 ```sudo ip netns exec blue_ns route```
 
 ![route](route.png)
 
-Our host's ip 192.168.0.194
+Our host's IP is 192.168.0.194. Let's add a default route via the root end of the veth pair:
 
 ```sudo ip netns exec blue_ns ip route add default via 10.0.0.1```
 
 ![webserver-host](webserver-host.png)
 
-## 6 What is a bridge
+## 6. What is a bridge
 
-A Linux bridge behaves like a network switch. It forwards packets between interfaces that are connected to it. It's usually used for forwarding packets on routers, on gateways, or between VMs and network namespaces on a host. It also supports STP, VLAN filter, and multicast snooping
+A Linux bridge behaves like a network switch. It forwards packets between interfaces that are connected to it. It's usually used for forwarding packets on routers, on gateways, or between VMs and network namespaces on a host. It also supports STP, VLAN filter, and multicast snooping.
 
 ![bridge](bridge.png)
 

@@ -62,9 +62,9 @@ So, wanting to automate this process, we can build a script around this informat
 
 And that's what I was doing—I was writing a bash script that I would then schedule as a crontab job to update the public IP associated with the DNS record on Route53. However, I realized I was essentially reinventing the wheel.
 
-## ddns-rout53
+## ddns-route53
 
-This project does exactly what we need, and it does it in various ways! It's always nice to know that the wheel we were trying to invent has already been invented by someone else.
+[This project](https://github.com/crazy-max/ddns-route53/) does exactly what we need, and it does it in various ways! It's always nice to know that the wheel we were trying to invent has already been invented by someone else.
 
 ## Prerequisites
 
@@ -94,7 +94,7 @@ Enter a User name, check Programmatic access for Access type and click Next: Per
 
 Choose the last option Attach existing policies directly and fill in the Search field with the name of the policy you created before and click Next: Review then Create user.
 
-An Access Key ID and a Secret Access key will be displayed. This is the credentials needed for ddns-route53. Save them somewhere since you will need them in the configuration step.
+An Access Key ID and a Secret Access key will be displayed. These are the credentials needed for ddns-route53. Save them somewhere since you will need them in the configuration step.
 
 ### The Container Way
 
@@ -130,7 +130,7 @@ At this point, all that's left is to run a
 docker-compose up -d
 ``` 
 
-Our container is running! Let's take a look at the logs to ensure there are no issues
+Our container is running! Let's take a look at the logs to ensure there are no issues:
 
 ```bash
 docker logs ddns-route53
@@ -145,14 +145,14 @@ Sun, 07 Jan 2024 10:13:48 UTC INF Cron initialized with schedule */30 * * * *
 Sun, 07 Jan 2024 10:13:48 UTC INF Next run in 16 minutes 11 seconds (2024-01-07 10:30:00 +0000 UTC)
 ```
 
-and check in our AWS console that the record has been updated correctly
+and check in our AWS console that the record has been updated correctly:
 
 ![DDNS-docker.png](DDNS-docker.png)
 
 
 We're done! Don't forget to leave a ⭐ on the [GitHub project](https://github.com/crazy-max/ddns-route53/)
 
-### Other possibile configurations
+### Other possible configurations
 
 For brevity, I've only covered one possible configuration using a container, but I'd like to point out two other well-documented options:
 

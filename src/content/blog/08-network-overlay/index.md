@@ -1,7 +1,7 @@
 ---
-title: How to setup an Headscale server for free on AWS via Terraform and Ansible
+title: How to set up a Headscale server for free on AWS via Terraform and Ansible
 date: 2023-05-09
-summary: In this article we will see how to create a network overlay shared by some servers around the world
+summary: How we connected homelabs around the world with an overlay network, self-hosting Headscale on AWS with Terraform and Ansible.
 category: Homelab
 tags:
   - Terraform
@@ -9,6 +9,7 @@ tags:
   - Networking
   - AWS
   - Homelab
+  - Headscale
 image: ./featured.jpg
 ---
 
@@ -29,7 +30,7 @@ Update (2025): A new and improved version of this setup is now available.
 In the latest guide, I’ve removed Ansible in favor of a cleaner, container-based approach to deploying the Headscale server. I’ve also added a web-based UI to make the user experience closer to that of Tailscale.
 
 You can find the updated article here:
-<a href="/publication/26-network-overlay/" target="_blank">How to setup a containerized Headscale Server with HTTPS and UI</a>.
+<a href="/publication/26-network-overlay/" target="_blank">How to Install Headscale with Docker (HTTPS + Web UI Setup Guide)</a>.
 
 </aside>
 
@@ -41,14 +42,14 @@ As you may have read in my previous article, I was looking for someone to keep m
 And guess what? I found someone!
 After talking to about twenty people on Reddit and scheduling a few calls, I finally set up the team.
 
-The project officially started on May 9th at 18:10, with this email
+The project officially started on May 9th at 18:10, with this email:
 
 >Hello and welcome everyone! Our journey has finally begun.
 >You should have access to two Google Docs
 >- HERE the guidelines and the code of conduct
->- HERE will put to a vote the messaging platforms that we will use to communicate. Our conversations will continue on the >platform we choose in this document
+>- HERE will put to a vote the messaging platforms that we will use to communicate. Our conversations will continue on the platform we choose in this document
 >You are all editors, you can modify and propose new ideas, I will be happy to discuss them with you.
->This is just a draft, I am not the owner of this project. We would have an equal relationship throughout the duration of >the trip.
+>This is just a draft, I am not the owner of this project. We would have an equal relationship throughout the duration of the trip.
 >See you on the other side :)
 
 
@@ -67,16 +68,16 @@ Different VPN servers? One in each lab?
 This approach is pure pain. Each of us would have to generate credentials for accessing our VPN for the whole team.
 
 
-We would get something like this for each of our homelabs using openVPN
+We would get something like this for each of our homelabs using OpenVPN:
 
 ![traditional-vpn](traditionalVPN.png)
 
 
-Even with Wireguard the complexity was not manageable. this is what we would have achieved with mesh networks
+Even with WireGuard the complexity was not manageable. This is what we would have achieved with mesh networks:
 
 ![mesh-networks](mesh-networks.png)
 
-During the PoC with Wireguard we came across [Tailscale](https://tailscale.com/)
+During the PoC with WireGuard we came across [Tailscale](https://tailscale.com/).
 
 What the hell is that?
 
@@ -113,21 +114,21 @@ We realized we can't use Tailscale for free. At the moment there are 7 of us, al
 
 Tailscale has an open source version called [Headscale](https://github.com/juanfont/headscale). Of course, this open-source version requires some elbow grease for self-hosting.
 
-And we are DevOps. Let's dive in
+And we are DevOps. Let's dive in!
 
-## **3 Setup Headscale on Ec2 instance via Terraform**
+## **3 Set up Headscale on an EC2 instance via Terraform**
 
 This part is perhaps the most inflated.
 We need a server to run our headscale on.
 
 This server must be publicly accessible.
 
-We could have achieved the goal with any cloud provider. We chose Amazon because of the free tier: for a year we won't have spent, when the term of the year expires we will register a new account and through this terraform code we will have all the infrastructure back up in seconds.
+We could have achieved the goal with any cloud provider. We chose Amazon because of the free tier: for a year we won't spend a penny, and when the term of the year expires we will register a new account and through this Terraform code we will have all the infrastructure back up in seconds.
 
 
 ```git clone https://github.com/JustYAMLGuys/infra```
 
-Move into ```/cloud``` and you will find this structure
+Move into ```/cloud``` and you will find this structure:
 
 ```bash
 .
@@ -157,18 +158,18 @@ Move into ```/cloud``` and you will find this structure
 ```
 
 
-We have foreseen that the middleware part will grow in the future, for this we have created a special module. This module will take care of the provisioning of the whole networking stack (VPC, subnet, Internet Gateway etc
+We have foreseen that the middleware part will grow in the future, so we have created a dedicated module for it. This module will take care of the provisioning of the whole networking stack (VPC, subnet, Internet Gateway, etc.).
 
 
-We then have the module that creates the ec2 instance on which we will install headscale, the security groups and the elastic ip address associated with the ec2 instance.
+We then have the module that creates the EC2 instance on which we will install Headscale, the security groups and the Elastic IP address associated with the EC2 instance.
 
 
-This is what you're going to create using this form
+You can see what you're going to create using this module in the architecture diagram in section 3.6.
 
 
 ### **3.1 A few tools to make our life easier**
 
-As you can see from the tree of the previous chapter this project contains some dotfiles
+As you can see from the tree of the previous chapter this project contains some dotfiles:
 
 **.tool-versions** : is typically used to specify the versions of different tools or dependencies required for that specific project or environment. It is commonly used in development setups, especially with tools that support version managers. We are using it in combination with [**asdf**](https://asdf-vm.com/)
 
@@ -178,16 +179,16 @@ As you can see from the tree of the previous chapter this project contains some 
 
 Follow this article to install asdf and envrc on your client -> [How to manage multiple CLI tool versions with ease: direnv + asdf on macOS (SIGHUP)](https://blog.sighup.io/manage-tools-with-ease-direnv-asdf/)
 
-### **3.2 Setup your Terraform's backend**
+### **3.2 Set up your Terraform backend**
 
 
 This time we can't use Terraform Cloud for several reasons:
 
-1. Terraform Cloud in the free version has a limit of users per organization
+1. Terraform Cloud in the free version has a limit of users per organization.
 
-2. Our workers for the project will need to be local as most of our infrastructure will only be accessible behind VPN
+2. Our workers for the project will need to be local as most of our infrastructure will only be accessible behind VPN.
 
-Remember to change these values ​​according to the name of the bucket where you will save the state of the Dynamo table where you will save the state lock
+Remember to change these values according to the name of the bucket where you will save the state and of the DynamoDB table where you will save the state lock:
 
 ```
 terraform {
@@ -214,10 +215,10 @@ provider "aws" {
 }
 ```
 
-### **3.3 Setup your AWS profile**
+### **3.3 Set up your AWS profile**
 
-This time we will use a ```.envrc``` file to store our credentials. You can find an example file called envrc-example, 
-Change the values ​​it contains according to your aws account credentials and rename the file ```.envrc```
+This time we will use a ```.envrc``` file to store our credentials. You can find an example file called envrc-example: 
+change the values it contains according to your AWS account credentials and rename the file to ```.envrc```.
 
 ```bash
 export AWS_SECRET_ACCESS_KEY=<YOUR_SECRET_ACCESS_KEY>
@@ -228,7 +229,7 @@ export region=<YOUR_REGION>
 
 ### **3.4 Everything is ready, let's provision our infrastructure**
 
-Move into ```infra/cloud``` and run 
+Move into ```infra/cloud``` and run:
 
 ```
 terraform init
@@ -242,11 +243,11 @@ terraform plan
 terraform apply
 ```
 
-### **3.5 Bonus point: script to copy ssh key of my teammates directly in ec2 during instance's bootstrap (user_data)**
+### **3.5 Bonus point: script to copy my teammates' SSH keys directly into EC2 during the instance's bootstrap (user_data)**
 
-Within the terraform project, at the path ```cloud/aws/headscacale/server```
+Within the Terraform project, at the path ```cloud/aws/headscale-server```,
 
-you will find the bash script that hp used to copy our public keys taken directly from github in the authorized_keys file of our ec2 instance
+you will find the bash script that we used to copy our public keys, taken directly from GitHub, into the authorized_keys file of our EC2 instance:
 
 ```bash
 #!/bin/bash
@@ -290,7 +291,7 @@ echo "Script completed successfully."
 ```
 
 
-This script takes the list of users of our github organization and for each user fetches the public ssh keys via the API call on the endpoint ```https://api.github.com/users/$ORGANIZATION_NAME/keys```
+This script takes the list of users of our GitHub organization and for each user fetches the public SSH keys via the API call on the endpoint ```https://api.github.com/users/$USERNAME/keys```.
 
 You can clone the repo and do something similar with your organization or just your account.
 
@@ -301,29 +302,29 @@ You can clone the repo and do something similar with your organization or just y
 
 ## **4 Mapping your public IP on your third level domain**
 
-This step is optional, you are not forced to use a domain name in order to reach your headscale server.
+This step is optional, you are not forced to use a domain name in order to reach your Headscale server.
 
 For simplicity we have preferred to do so, so that it will be easier for everyone to remember.
 
-This step is very simple, just log into your domain register dashboard and map the public IP address of the ec2 instance to your domain.
+This step is very simple, just log into your domain registrar dashboard and map the public IP address of the EC2 instance to your domain.
 
-For example, we have imported the domain on cloudflare and created a third-level domain
+For example, we have imported the domain on Cloudflare and created a third-level domain:
 
 ![cloudflare](cloudflare.png)
 
-## **5 Ansible: time to configure our headscale server**
+## **5 Ansible: time to configure our Headscale server**
 
-We have an Ansible playbook for installing Headscale on our server. You can clone it locally using
+We have an Ansible playbook for installing Headscale on our server. You can clone it locally using:
 
 ```git clone https://github.com/JustYAMLGuys/ansible-roles```
 
 
-At this point we just have to run the ansible playbook against the public ip address of the ec2 instance to get everything&running!
+At this point we just have to run the Ansible playbook against the public IP address of the EC2 instance to get everything up and running!
 
 
-Edit the ```hosts.ini``` file in ```headscale/development``` with the public ip address of your ec2 instance (you can easily retrieve it from console)
+Edit the ```hosts.ini``` file in ```headscale/development``` with the public IP address of your EC2 instance (you can easily retrieve it from the console).
 
-Ans change default vars if you want. If you don't, the playbook will configure your instance with this default value:
+And change the default vars if you want. If you don't, the playbook will configure your instance with these default values:
 
 ```yaml
 ---
@@ -345,32 +346,30 @@ headscale_nameservers: ['1.1.1.1']
 headscale_base_domain: example.org
 ```
 
-Now move into ```/headscale/development``` and run 
+Now move into ```/headscale/development``` and run:
 
 ```
 make ping
 ```
 
-to check that everything is ok. If it's not ok, you have problem with your configuration of ansible or I can't reach the ec2 instance.
+to check that everything is ok. If it's not, you have a problem with your Ansible configuration or Ansible can't reach the EC2 instance.
 
-Now you can finally run 
+Now you can finally run:
 
 ```
-make headacale
+make headscale
 ```
 
-to install headscale and its dependencies on your server!
+to install Headscale and its dependencies on your server!
 
-Now you just have to wait for the ansible playbook to do its job
-
-[TO DO] Add Magic! Gif
+Now you just have to wait for the Ansible playbook to do its job.
 
 
 ## **6 Create your overlay network and add hosts to it**
 
-Now you can ssh into your instance and interact with your headscale server
+Now you can SSH into your instance and interact with your Headscale server.
 
-1. On the headscale server:
+1. On the Headscale server, create a namespace:
 
 ```
 sudo headscale namespace create <NAMESPACE>
@@ -382,7 +381,7 @@ and create a user:
 sudo headscale users create myfirstuser
 ```
 
-2. Then, from nodes
+2. Then, from the nodes:
 
 ```
 curl -fsSL https://tailscale.com/install.sh | sh
@@ -400,7 +399,7 @@ http://127.0.0.1:8080/register/nodekey:<xxx>
 
 ```
 
-4. On your headscale server run 
+4. On your Headscale server run:
 
 ```shell
 sudo headscale -n $NAMESPACE nodes register --key nodekey:<YOUR_MACHINE_KEY>
@@ -414,24 +413,24 @@ sudo headscale nodes list
 
 ![node-list](node-list.png)
 
-We can now ping one instance from another on our network overlay
+We can now ping one instance from another on our overlay network:
 
 ![ping](ping.png)
 
-6. To delete a node
+6. To delete a node:
 
 ```sudo headscale node delete -i [ID]```
 
 ## **7 Conclusions**
 
-We then set up our headscale server by automating infrastructure provisioning using terraform and configuration management using ansible.
+We set up our Headscale server by automating infrastructure provisioning with Terraform and configuration management with Ansible.
 
-We solved the problem of sharing our homelabs via headscale and all for 0$, nothing will be billed to your AWS account.
+We solved the problem of sharing our homelabs via Headscale, and all for $0: nothing will be billed to your AWS account.
 
 We're in the free tier, baby!
 
 
-JustYamlGuys guys say hello, see you next time!
+The JustYAMLGuys say hello, see you next time!
 
 ## **8 Useful links**
 
@@ -439,7 +438,7 @@ JustYamlGuys guys say hello, see you next time!
 
 [Virtual Private Network](https://en.wikipedia.org/wiki/Virtual_private_network)
 
-[How tailscale works](https://tailscale.com/blog/how-tailscale-works/)
+[How Tailscale works](https://tailscale.com/blog/how-tailscale-works/)
 
 [How NAT traversal works](https://tailscale.com/blog/how-nat-traversal-works/)
 

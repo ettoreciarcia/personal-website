@@ -5,6 +5,9 @@ summary: A hands-on guide to building Kubernetes from source, testing a Kind clu
 category: Cloud & Kubernetes
 tags:
   - Kubernetes
+  - Open Source
+  - Debugging
+  - Kind
 image: ./featured.png
 ---
 
@@ -23,7 +26,7 @@ The idea is simple but powerful:
 
 Before we start, make sure you have:
 
-- A machine with enough resources (My configuration is 16GB RAM, 8vCPU)
+- A machine with enough resources (my configuration is 16 GB RAM, 8 vCPU)
 - Docker and Kind installed. They’ll be used to build and run our custom Kubernetes images.
 - Plenty of disk space: do not use a small instance with only 20 GB of storage! The build process will quickly fill it up. Plan for at least 40–50 GB of free space to avoid frustration.
 
@@ -40,7 +43,7 @@ Here you can find the PR from [Afshin Paydar](https://github.com/afshin-paydar)
 In short:
 
 - Creating the ConfigMap, ValidatingAdmissionPolicy, and ValidatingAdmissionPolicyBinding together works at first.
-- Deleting and recreating them together causes the policy to fail with
+- Deleting and recreating them together causes the policy to fail with:
 ```
 failed to configure binding: no params found for policy binding with Deny parameterNotFoundAction
 ```
@@ -54,7 +57,7 @@ This is especially relevant for GitOps workflows, where resources are usually ap
 ## The Test Setup
 
 I used a Debian 12 virtual machine with:
-- 16GB RAM
+- 16 GB RAM
 - 8 vCPU
 
 That’s enough to build Kubernetes locally, although compilation will use every bit of your CPU.
@@ -121,7 +124,7 @@ Once built, Kind can package your binaries into a runnable cluster node image:
 kind build node-image --image custom-kubernetes:v1.0.0
 ```
 
-Define a simple cluster configuration
+Define a simple cluster configuration:
 
 ```yaml
 kind: Cluster
@@ -204,7 +207,7 @@ spec:
   validationActions: [Deny]
 ```
 
-And a test deployment
+And a test deployment:
 
 ```
 apiVersion: apps/v1
@@ -227,11 +230,11 @@ spec:
         command: ["sleep", "3600"]
 ```
 
-Before the fix, deleting and recreating the policy objects in batch produced the error
+Before the fix, deleting and recreating the policy objects in batch produced the error:
 ```
 failed to configure binding: no params found for policy binding with Deny parameterNotFoundAction.
 ```
-After building the PR and running it in the Kind cluster, the policy correctly reloaded the new ConfigMap every time. ISSUE RESOLVED!.
+After building the PR and running it in the Kind cluster, the policy correctly reloaded the new ConfigMap every time. ISSUE RESOLVED!
 
 ## Conclusions
 
@@ -240,6 +243,6 @@ With a little setup, anyone can build, patch, and run Kubernetes from source, ga
 
 The fix from [Afshin Paydar](https://github.com/afshin-paydar) on the issue [ValidatingAdmissionPolicyBinding fails to resolve ConfigMap params when resources are recreated in batch \#133827](https://github.com/kubernetes/kubernetes/issues/133827) is a perfect example of how open collaboration keeps Kubernetes evolving one commit at a time.
 
-And the best part? Anyone with curiosity and a bit of patience can do the same
+And the best part? Anyone with curiosity and a bit of patience can do the same.
 
-Kubernetes is a community before it is a project. Building it from source is not just a technical act, but a way to take part in its ecosystem of shared knowledge. Every upstream bug fix is a small collective victory
+Kubernetes is a community before it is a project. Building it from source is not just a technical act, but a way to take part in its ecosystem of shared knowledge. Every upstream bug fix is a small collective victory.

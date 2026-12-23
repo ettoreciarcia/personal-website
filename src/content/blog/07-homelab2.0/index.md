@@ -1,7 +1,7 @@
 ---
-title: Homelab2.0 & journey's partner
+title: Homelab 2.0 & a Journey Partner
 date: 2023-04-30
-summary: Homelab 2.0, journey's partner and and new series on Kubernetes
+summary: Homelab 2.0, looking for a journey partner and a new series on Kubernetes.
 category: Homelab
 tags:
   - Kubernetes
@@ -13,7 +13,7 @@ image: ./featured.jpg
 
 This article was born with the pretension of being the first article of a (hopefully) long series in which I will set up several Kubernetes clusters and services in my homelab and manage them in the most real way possible.
 
-Could I get the same result by running this stuff inside a Cluster Kind or Minikube? ABSOLUTELY YES!
+Could I get the same result by running this stuff inside a Kind or Minikube cluster? ABSOLUTELY YES!
 
 ## **1 Then why am I doing this?**
 
@@ -43,7 +43,7 @@ We'll self-host, we'll disassemble, we'll break.
 | Legolas	|  192.168.0.30	|  4 GB	 |  4 vCPU  |  250 GB	|  i5-3337U 	        |  
 
 
-I'm planning to extend Aragorn's RAM with 2x32 GB and SSD storage to 2TB
+I'm planning to extend Aragorn's RAM with 2x32 GB and SSD storage to 2 TB.
 
 
 ## **3 I'm looking for a partner in this journey**
@@ -55,7 +55,7 @@ What I'm looking for are one or two people to whom I will grant VPN access to my
 Working in groups will push us to make better use of code versioning systems and to manage access in a more granular way.
 
 
-I posted something on Reddit to find people who share the same goal as me
+I posted something on Reddit to find people who share the same goal as me.
 
 ![post](reddit2.png)
 
@@ -73,7 +73,7 @@ The idea is to run the application [Testing Microservices by Google](https://git
 
 Of course, we don't just bring this project into our cluster.
 
-My idea is to manage the entire microservices lifecycle from the time the developer commits the code to the time the user uses the platform
+My idea is to manage the entire microservices lifecycle from the time the developer commits the code to the time the user uses the platform.
 
 So what are we going to do?
 
@@ -84,7 +84,7 @@ We will have fun and learn together!
 
 ## **5 How to apply**
 
-At the moment I'm in contact with other homelab lovers on Reddit, if you want to share part of this journey with me you can contact me on Linkedin or send an email to ettoreciarcia.tech@gmail.com with "KUBERNELLO È TROPPO BELLO " as subject :)
+At the moment I'm in contact with other homelab lovers on Reddit, if you want to share part of this journey with me you can contact me on LinkedIn or send an email to ettoreciarcia.tech@gmail.com with "KUBERNELLO È TROPPO BELLO " as subject :)
 
 I hope to find someone, this homelab is waiting for you!
 

@@ -1,10 +1,13 @@
 ---
 title: "Ten Years of Change: Reflections on Life, Growth, and 2025"
 date: 2025-12-31
-summary: A personal reflection on change, challenges, and growth, from 2016 to 2025, and a quiet step into 2026
+summary: A personal reflection on change, challenges, and growth, from 2016 to 2025, and a quiet step into 2026.
 category: Personal
 tags:
+  - Personal
   - Just Chatting
+  - Retrospective
+  - Certification
 image: ./featured.png
 ---
 
@@ -47,13 +50,13 @@ I never imagined I would reach this point. But here I am, and I feel good.
 
 Some highlights:
 
-SUSE sent me a fully loaded server to reproduce scenarios for clients using our technologies
+SUSE sent me a fully loaded server to reproduce scenarios for clients using our technologies.
 
 ![workstation](workstation.jpeg)
 
 For the first time, I traveled to the United States. It was a reward for my team taking first place in a three-day internal CTF, and it gave me the opportunity to visit the US for the first time and attend KubeCon North America. It was an incredible experience.
 
-Some photos from my trip to the US
+Some photos from my trip to the US:
 
 ![Atlanta](atlanta.png)
 
@@ -69,7 +72,7 @@ In 2024, I opened my first savings account. By the end of 2025, I have:
 
 - A brokerage account
 
-- A category pension fund
+- An occupational pension fund
 
 - A private pension fund
 
@@ -83,7 +86,7 @@ When I bought the domain ettoreciarcia.com, I didn’t even have a blog. It was 
 
 Then I started writing articles about things I encountered at work or topics I was studying for one reason or another. The feedback I received was very positive, and the site turned out to be a small but effective way to meet people and access new professional opportunities.
 
-So far, the two best job offers I have received measured by total compensation came from people who discovered me through the site. I know this because they told me explicitly.
+So far, the two best job offers I have received, measured by total compensation, came from people who discovered me through the site. I know this because they told me explicitly.
 
 Who knows how many others reached out after seeing the site but didn’t mention it?
 

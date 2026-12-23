@@ -1,7 +1,7 @@
 ---
-title: How to deploy your website, but it’s the early 2000s [Time Machine-E2]
+title: How to deploy your website, but it’s the early 2000s [Time Machine - E2]
 date: 2023-09-01
-summary: "Article traces early 2000s web journey: HTML basics, web server, FTP, TCP/IP, and successful website hosting. Learning adventure unveiled"
+summary: "A trip back to the early 2000s to put a website online with HTML, Apache, FTP and a crash course in TCP/IP: no cloud, no CDN, just a week of trial and error."
 category: Personal
 tags:
   - Time Machine
@@ -141,7 +141,7 @@ The guide mentions that you need a web server, and there's one called Apache. Yo
 
 ___
 
-## Day 3: Webserver I got you!
+## Day 3: Web server, I got you!
 
 While chatting with your friend about the HTML page you wrote, you discover that he has also created one. As you talk, it becomes apparent that he has a better understanding of what a web server is, and he offers to explain it to you at your home that afternoon.
 
@@ -278,7 +278,7 @@ to upload your file to the server.
 
 In a couple of days, you can visit the public IP address he provided to view your web page from your home.
 
-## DAY 5: Discovering TCP/IP
+## Day 5: Discovering TCP/IP
 
 Full of hope, you make a GET request to the public IP address of the FTP server your friend provided. However, you receive no response, and you begin to think you've done something wrong. You log in to FTP again and notice that your index.html file is still where you left it.
 
@@ -307,7 +307,7 @@ There's also a helpful diagram that makes it easier to understand the actors inv
 ![TCP-IP](TCP-IP.png)
 
 
-## DAY 6: Your Website Is Online!
+## Day 6: Your Website Is Online!
 
 You make another GET request to the public IP address your friend provided. This request bounces from router to router until you finally receive a response.
 
@@ -316,6 +316,6 @@ There it is. It's your website:
 ![website](website.png)
 
 
-It took a week, three people, two magazines, and a bit of university hardware were involved, but it was absolutely worth it. You don't have your own domain yet, but you'll work on that. For now, it's just fine.
+It took a week, three people, two magazines, and a bit of university hardware, but it was absolutely worth it. You don't have your own domain yet, but you'll work on that. For now, it's just fine.
 
 You organize your thoughts on all the knowledge you've gained from a simple project that saw you self-hosting your website. You've learned a lot, and you think it would be really cool to do this for a living when you grow up.

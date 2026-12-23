@@ -8,13 +8,13 @@ const certs = await getCertifications();
 ---
 
 <Base title="Certifications" description="Kubernetes, cloud and Linux certifications." mainClass="max-w-4xl">
-  <PageTitle eyebrow={`${certs.length} certifications`} title="Certifications" intro="Every badge links to its Credly verification page." />
+  <PageTitle eyebrow={`${certs.length} certifications`} title="Certifications" intro="Every badge opens its verification page on Credly." />
 
   <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-10">
     {
       certs.map((c) => (
         <li>
-          <a href={`/certification/${c.id}/`} class="group block text-center">
+          <a href={c.data.link} class="group block text-center" target="_blank" rel="noopener">
             {c.data.image && (
               <Image src={c.data.image} alt="" width="320" class="mx-auto w-28 h-28 object-contain transition-transform group-hover:scale-105" />
             )}

@@ -1,10 +1,12 @@
 ---
-title: (Container,DevSecOps, Linux)Day!
+title: (Container, DevSecOps, Linux) Day!
 date: 2023-10-29
-summary: A conversation about Container Day, DevSecOps Day, and Linux Day
+summary: A conversation about Container Day, DevSecOps Day, and Linux Day.
 category: Personal
 tags:
+  - Personal
   - Just Chatting
+  - Events
 image: ./featured.jpg
 ---
 
@@ -42,7 +44,7 @@ Yes, you read that right.
 
 If your company is still deploying updates via FTP, believe me, you're not ready to use Kubernetes.
 
-**One Man Show**: I often read about very small companies that entrust the administration of their production Kubernetes clusters to the one "Jack-of-all-trades Engineer" in the company. Thinking of leaving the management of your cluster in the hands of a one-man show is a very irresponsible behavior. That would be the only person with the know-how on how to tame a Kubernetes cluster and interact with it. What if they get sick? Or if they leave the company? It would be a disaster.
+**One Man Show**: I often read about very small companies that entrust the administration of their production Kubernetes clusters to the one "Jack-of-all-trades Engineer" in the company. Thinking of leaving the management of your cluster in the hands of a one-man show is very irresponsible behavior. That would be the only person with the know-how on how to tame a Kubernetes cluster and interact with it. What if they get sick? Or if they leave the company? It would be a disaster.
 
 **How to Overengineer**: these are typically much larger companies compared to the first ones, maybe with a dedicated platform team. It happens that they start working with Kubernetes and, carried away by the excitement of the moment, begin to migrate all their applications into the cluster, including critical services like databases. Typically, at this stage, they discover operators and start to abuse them.
 But every operator adds a complexity factor, and all these complexity factors multiply within the cluster.
@@ -53,7 +55,7 @@ Unfortunately, I wasn't able to listen to all the talks at the event. SIGHUP had
 
 One of the things I like most about these events is being able to see people live whom I can usually only watch on YouTube channels.
 
-This time, I saw Paolo Carta live, the creator of the first Kubernetes course in Italian that I followed. It was 2020, and I purchased his course on Udemy. I've launched so many kubectl commands since that day.
+This time, I saw Paolo Carta live, the creator of the first Kubernetes course in Italian that I followed. It was 2020, and I purchased his course on Udemy. I've run so many kubectl commands since that day.
 
 I was also able to shake hands with Alessandro Franceschi, the creator of [BGE La Brigata dei Geek Estinti](https://www.youtube.com/@laBrigatadeiGeekEstinti), a YouTube channel that often does live streams, which I follow with great enthusiasm.
 
@@ -64,7 +66,7 @@ ___
 This event gathered slightly fewer participants compared to Container Day, but for its first edition, the numbers were still impressive.
 
 
-I spent most of the day at the booth today. The only talk I attended in its entirety was Luca Bandini's presentation titled ['From Development to Release: Securing the Software Supply Chain The Cloud Native Way'](https://2023.devsecopsday.it/talks_speakers/) 
+I spent most of the day at the booth. The only talk I attended in its entirety was Luca Bandini's presentation titled ['From Development to Release: Securing the Software Supply Chain The Cloud Native Way'](https://2023.devsecopsday.it/talks_speakers/) 
 
 It's always great to listen to someone's talk and realize how much we have to learn about certain topics.
 
@@ -77,7 +79,7 @@ ___
 
 ![YAML-Guy](yaml-guy.png)
 
-On October 29th, I participated as a speaker at the Linux Day in Benevento. It's fantastic that in a small community like the one where I live, organizations like LILiS (Laboratory for Libre Informatics Sannita) have survived and continue to organize events like these.
+On October 28th, I participated as a speaker at the Linux Day in Benevento. It's fantastic that in a small community like the one where I live, organizations like LILiS (Laboratory for Libre Informatics Sannita) have survived and continue to organize events like these.
 
 The talk I presented was titled "Kubernetes, Kubernauts, and Kubeinvaders."
 
@@ -93,7 +95,7 @@ In the end, everything worked out for the best, and I hope the viewers enjoyed t
 
 At the event, I had the opportunity to meet some of the old guard of the Open Source world and some young YAML enthusiasts like myself who enjoy working with Kubernetes.
 
-I hope to be more active in supporting local events like this in the future, perhaps by actively assisting the organizers of groups like Lilis.
+I hope to be more active in supporting local events like this in the future, perhaps by actively assisting the organizers of groups like LILiS.
 
 Of course, as usual, I collected a bunch of stickers at this event. And as a speaker, I also received the organization's t-shirt!
 

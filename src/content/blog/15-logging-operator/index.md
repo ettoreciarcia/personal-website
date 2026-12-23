@@ -1,7 +1,7 @@
 ---
 title: "Log flows within a Kubernetes cluster: the path of the Logging Operator"
 date: 2023-11-14
-summary: In this article we will play with the logging operator to send our log flows so that we can store them and consult them to extract information
+summary: In this article we play with the Logging Operator to route log flows from our pods to OpenSearch, where we can store and query them.
 category: Cloud & Kubernetes
 tags:
   - Kubernetes
@@ -12,17 +12,17 @@ image: ./featured.jpg
 ## Introduction
 
 Managing logs within a Kubernetes Cluster can be challenging, as logs, along with metrics, constitute a fundamental element for gaining a comprehensive understanding and effectively monitoring what is happening within a Kubernetes cluster.
-To manage logging within a distributed system, we need agents on various nodes that send logs to a centralized system responsible for parsing and cleaning the logs. After the logs have been processed, they are sent for storage and can be queried as needed
+To manage logging within a distributed system, we need agents on various nodes that send logs to a centralized system responsible for parsing and cleaning the logs. After the logs have been processed, they are sent for storage and can be queried as needed.
 
-The logging Operator significantly simplifies log management in a Kubernetes environment. Here's why you might consider using it:
+The Logging Operator significantly simplifies log management in a Kubernetes environment. Let's see how it works.
 
 ## Logging Operator
 
 The operator deploys and configures a log collector (currently a Fluent Bit DaemonSet) on every node to collect container and application logs from the node file system.
 
-The log forwarder instance (Fluentd) receives, filters, and transforms the incoming the logs, and transfers them to one or more destination outputs. The Logging operator supports Fluentd and syslog-ng as log forwarders.
+The log forwarder instance (Fluentd) receives, filters, and transforms the incoming logs, and transfers them to one or more destination outputs. The Logging operator supports Fluentd and syslog-ng as log forwarders.
 
-**Fluentbit** is an open-source telemetry agent specifically designed to efficiently handle the challenges of collecting and processing telemetry data across a wide range of environments, from constrained systems to complex cloud infrastructures
+**Fluentbit** is an open-source telemetry agent specifically designed to efficiently handle the challenges of collecting and processing telemetry data across a wide range of environments, from constrained systems to complex cloud infrastructures.
 This component queries the Kubernetes API and enriches the logs with metadata about the pods, and transfers both the logs and the metadata to a log forwarder instance.
 
 **Fluentd** is an open-source data collector for a unified logging layer. Fluentd allows you to unify data collection and consumption for better use and understanding of data.
@@ -53,9 +53,9 @@ Let's take a look at the fields in this configuration's .spec:
 
 - **fluentd**: We are not providing any custom configuration here but choosing Fluentd as the log forwarder.
 
-- **fluentbit**: Similarly, we are not passing any custom configuration here, and Fluentd will be our log collector.
+- **fluentbit**: Similarly, we are not passing any custom configuration here, and Fluent Bit will be our log collector.
 
-- **controlNamespaces**: The administrative namespace of our Logging Operator.
+- **controlNamespace**: The administrative namespace of our Logging Operator.
 
 - **watchNamespaces**: Defines which namespaces the Fluentbit DaemonSet will collect logs from.
 
@@ -115,7 +115,7 @@ With this basic installation, you bring into the cluster:
 - Prometheus
 - Grafana
 
-"For simplicity, I have created a repository that you can clone, and it already contains everything we need.
+For simplicity, I have created a repository that you can clone, and it already contains everything we need.
 
 You can clone it using the command
 
@@ -139,7 +139,7 @@ For our demo, we will use a test container that prints logs to standard output.
 
 We have already deployed the OpenSearch cluster using the manifests downloaded with furyctl, so we have the endpoint to contact for sending logs.
 
-Let's proceed to create our pod::
+Let's proceed to create our pod:
 
 
 ```yaml
@@ -190,13 +190,13 @@ You should get an output similar to this
 2023-12-08T23:19:55+0000 DEBUG This is a debug log that shows a log that can be ignored.
 ```
 
-The logs are currently already present in the ```kubernetes-*``` index as the Fury logging module automatically indexes them in Elasticsearch with the Flow and Output defined within the vendor folder.
+The logs are currently already present in the ```kubernetes-*``` index as the Fury logging module automatically indexes them in OpenSearch with the Flow and Output defined within the vendor folder.
 
-But let's take an additional step and send the logs from our container to another index within Elasticsearch using the Logging Operator.
+But let's take an additional step and send the logs from our container to another index within OpenSearch using the Logging Operator.
 
 ### Output
 
-Outputs are the destinations where your log forwarder sends the log messages, for example, to Sumo Logic, or to a file. Depending on which log forwarder you use, you have to configure different custom resource
+Outputs are the destinations where your log forwarder sends the log messages, for example, to Sumo Logic, or to a file. Depending on which log forwarder you use, you have to configure different custom resources.
 
 The Output resource defines an output where your Fluentd Flows can send the log messages. The output is a namespaced resource which means only a Flow within the same namespace can access it. You can use secrets in these definitions, but they must also be in the same namespace. Outputs are the final stage for a logging flow. You can define multiple outputs and attach them to multiple flows.
 
@@ -238,9 +238,9 @@ spec:
 
 And let's analyze the ```.spec``` field that we are passing to this configuration:
 
-- .opensearch si riferisce alla configurazione del nostro cluster Opensearch su cui andremo a pushare
+- **.opensearch**: the configuration of the OpenSearch cluster we are going to push our logs to.
 
-As for the buffer, I believe it's worth spending a few more words because it's something that I had initially underestimated
+As for the buffer, I believe it's worth spending a few more words because it's something that I had initially underestimated.
 
 ### How buffer works in fluentd
 
@@ -259,12 +259,12 @@ Internally, a buffer plugin has two separated places to store its chunks: "stage
 ![chunks](chunks.png)
 
 - .buffer:
-  - **.timekey**: if this parameters is specified, the output plugin writes events into chunks grouped by time key
+  - **.timekey**: if this parameter is specified, the output plugin writes events into chunks grouped by time key
   - **.timekey_wait**: this parameter configures the flush delay for events
   - **.timekey_use_utc**: Output plugin decides to use UTC or not to format placeholders using
 timekey
-  - **.chunk_limit_size**: The max size of each chunks: events will be written into chunks until
-the size of chunks become this size
+  - **.chunk_limit_size**: The max size of each chunk: events will be written into chunks until
+the size of chunks reaches this size
   - **.retry_max_interval**: The maximum interval (seconds) for exponential backoff between retries
 while failing
   - **.retry_forever**: If true, plugin will ignore retry_timeout and retry_max_times
@@ -310,9 +310,13 @@ spec:
     - random-log
 ```
 
-Esattamente come l'Output, anche il Flow è una risorsa di tipo namespaced all'interno del cluster Kubernetes-
+Just like the Output, the Flow is a namespaced resource within the Kubernetes cluster.
 
-Entriamo nel dettaglio di questa configurazione
+Let's look at this configuration in detail:
+
+- **.filters**: `dedot` replaces the dots in label keys with `_`, while `parser` tries to parse the `message` field as JSON.
+- **.match**: selects only the logs coming from pods labelled `app: random-logger`.
+- **.localOutputRefs**: sends the logs to the `random-log` Output we defined earlier.
 
 
 At this point, the logs have been collected by Fluentbit, pushed to Fluentd, and then reached OpenSearch, where they have been indexed.
@@ -325,9 +329,9 @@ To connect to the OpenSearch Dashboard, we have two options
 
 ```kubectl port-forward svc/opensearch-dashboards 5601 -n logging```
 
-and then we visite the page ```http://localhost:5601```
+and then we visit the page ```http://localhost:5601```
 
-2. We use the nginx Ingress controller deployed within our cluster and the Ingress rules we added to the manifest to reach the OpenSearch Dashboard. To do this, we need to get the Minikube IP address with ```minikube ip``` and use the output to add a line to the ```/etc/hosts``` file on our client
+2. We use the nginx Ingress controller deployed within our cluster and the Ingress rules we added to the manifest to reach the OpenSearch Dashboard. To do this, we need to get the Minikube IP address with ```minikube ip``` and use the output to add a line to the ```/etc/hosts``` file on our client:
 
 ```
 <MINIKUBE_IP_OUTPUT>   kibana.fury.info

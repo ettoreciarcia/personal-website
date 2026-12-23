@@ -1,11 +1,12 @@
 ---
 title: Retrospective on 2024 and Resolution for 2025
 date: 2024-12-26
-summary: A summary of what happened in 2024 and my goals for 2025
+summary: A summary of what happened in 2024 and my goals for 2025.
 category: Personal
 tags:
   - Personal
   - Just Chatting
+  - Retrospective
 image: ./featured.png
 ---
 
@@ -18,7 +19,7 @@ A lot happened this year.
 
 In this post, I’ll review the goals I set for 2024 and publicly commit to my objectives for 2025.
 
-##  Overview of 2024 objectives
+## Overview of 2024 objectives
 
 ### Special Mention: I Joined SUSE
 
@@ -57,7 +58,7 @@ I think I achieved this goal, even though I was admittedly a bit vague about it.
 
 I significantly deepened my Kubernetes knowledge, gaining more hands-on experience with it in production environments. I’ve seen it deployed in every conceivable scenario: on-premises, in cloud provider environments, and even in my homelab with various distributions.
 
-I also did a deep dive into CNCF landscape tools related to Kubernetes, such as: Prometheus, Grafana, Loki, Tempo, Velero, Cilium, Calico, MinIO
+I also did a deep dive into CNCF landscape tools related to Kubernetes, such as Prometheus, Grafana, Loki, Tempo, Velero, Cilium, Calico and MinIO.
 Most of these are part of the Fury stack by SIGHUP.
 
 ### Certifications
@@ -76,7 +77,7 @@ Things took an unexpected turn. At the Paris KubeCon in March 2024, the CNCF ann
 - KCNA
 - KCSA
 
-Those who earned all the certifications would be recognized as Kubestronaut and receive several perks:
+Those who earned all the certifications would be recognized as Kubestronauts and receive several perks:
 
 - A Kubestronaut jacket
 - A Credly badge
@@ -104,7 +105,7 @@ However, I had the opportunity to participate in many more events throughout the
 - IDI (Incontro DevOps Italia)
 - KubeCon Paris 2024
 - KCD Italy
-- Kubernetes Presentation at Reevo Tech Hero(speaker)
+- Kubernetes Presentation at Reevo Tech Hero (speaker)
 - Kubernetes Course (speaker)
 - Container Day
 - DevSecOps Day
@@ -129,7 +130,7 @@ This year, I even turned down a 100k offer that didn’t include full remote wor
 
 ### Workout
 
-I also set fitness goals for 2024, only to injure myself for the third consecutive yea. This time, my right knee.
+I also set fitness goals for 2024, only to injure myself for the third consecutive year. This time, my right knee.
 
 Despite the injury, I managed to train regularly. However, I didn’t hit any of the targets I set for myself.
 
@@ -160,7 +161,7 @@ For 2025, I’ve set a certification goal similar to 2024:
 
 After these, who knows? I might even consider completing the CNCF certification track by tackling the non-Kubernetes-related ones!
 
-### Talk and Events
+### Talks and Events
 
 This year, I think I’ll have fewer opportunities to attend tech events. I’d love to present something again at the Linux Day in Benevento and maybe at another event somewhere in Italy. I hope to have enough time to prepare something interesting!
 
@@ -186,4 +187,4 @@ Looking ahead to 2025, I’m excited to build on this momentum. Improving my Eng
 
 And once again, this year, I’ve made my public commitment.
 
-“So’ fiducioso, ma c’ho l’ansia.”
+“So’ fiducioso, ma c’ho l’ansia.” (I'm hopeful, but I'm anxious.)

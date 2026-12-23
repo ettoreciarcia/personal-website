@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -7,14 +7,30 @@ import SocialIcon from '../components/SocialIcon.astro';
 import { Content as Bio } from '../data/bio.md';
 import profile from '../data/profile.json';
 import avatar from '../data/avatar.jpg';
-import { getPosts, getTalks, formatDate, parseYouTube, personLd, SITE, PERSON_ID } from '../lib/site';
+import { getPosts, getTalks, getCertifications, formatDate, parseYouTube, personLd, profilePageLd, SITE, PERSON_ID } from '../lib/site';
 import VideoBadge from '../components/VideoBadge.astro';
 
+const allTalks = await getTalks();
 const posts = (await getPosts()).slice(0, 4);
-const talks = (await getTalks()).slice(0, 4);
+const talks = allTalks.slice(0, 4);
+const certs = await getCertifications();
+const avatarJpg = await getImage({ src: avatar, width: 400, format: 'jpg' });
+
+// Proof points shown under the bio; counts come from the content collections.
+const golden = certs.find((c) => c.id === 'golden');
+const stats = [
+  { value: String(certs.length), label: 'Certifications', href: '/certifications/' },
+  { value: String(allTalks.length), label: 'Talks', href: '/event/' },
+];
 
 const jsonLd = [
-  personLd(profile),
+  profilePageLd(
+    '/',
+    personLd(profile, {
+      image: new URL(avatarJpg.src, SITE.url).href,
+      credentials: certs.map((c) => ({ name: c.data.title, url: c.data.link })),
+    }),
+  ),
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -32,10 +48,7 @@ const jsonLd = [
     <div class="flex-1">
       <p class="label mb-3">{profile.role} · <a href={profile.organization.url} class="hover:text-accent">{profile.organization.name}</a></p>
       <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">{profile.name}<span class="text-accent">.</span></h1>
-      <div class="prose prose-sm sm:prose-base mt-5 max-w-none text-fg-muted">
-        <Bio />
-      </div>
-      <ul class="mt-6 flex flex-wrap items-center gap-2 text-sm">
+      <ul class="mt-4 flex flex-wrap items-center gap-2 text-sm">
         {
           profile.profiles.map((p) => {
             const label = p.label.replace('E-mail Me', 'Email').replace(/^\w/, (c) => c.toUpperCase());
@@ -66,6 +79,39 @@ const jsonLd = [
             CV (PDF)
           </a>
         </li>
+      </ul>
+      <div class="prose prose-sm sm:prose-base mt-5 max-w-none text-fg-muted">
+        <Bio />
+      </div>
+      <ul class="mt-6 grid grid-cols-2 sm:grid-cols-[minmax(0,1.7fr)_1fr_1fr] gap-3" aria-label="Highlights">
+        {
+          golden && (
+            <li class="col-span-2 sm:col-span-1">
+              <a
+                href={golden.data.link}
+                target="_blank"
+                rel="noopener"
+                class="group h-full flex items-center gap-3 rounded-lg border border-accent/60 bg-accent/10 px-4 py-3 hover:border-accent transition-colors"
+              >
+                {golden.data.image && <Image src={golden.data.image} alt="" width="96" height="96" class="size-12 shrink-0 object-contain" />}
+                <span class="min-w-0">
+                  <span class="block font-semibold leading-tight group-hover:text-accent transition-colors">{golden.data.title}</span>
+                  <span class="block mt-1 text-xs text-fg-muted leading-snug">Every CNCF certification</span>
+                </span>
+              </a>
+            </li>
+          )
+        }
+        {
+          stats.map((s) => (
+            <li>
+              <a href={s.href} class="group h-full flex flex-col justify-center rounded-lg border border-line bg-bg-muted px-4 py-3 hover:border-accent transition-colors">
+                <span class="text-3xl font-semibold tracking-tight text-accent leading-none">{s.value}</span>
+                <span class="label mt-2 group-hover:text-fg transition-colors">{s.label}</span>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
     <Image src={avatar} alt="Ettore Ciarcia" width="288" height="288" class="size-24 sm:size-36 rounded-full ring-2 ring-accent ring-offset-4 ring-offset-bg object-cover shrink-0" loading="eager" />

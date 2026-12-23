@@ -14,7 +14,7 @@ image: ./featured.jpg
 ## 0 Intro
 
 
-At the beginning of 2022, I penned an article detailing how to host your website on AWS, configuring the necessary resources via Terraform and establishing a CI/CD pipeline utilizing GitHub Actions.
+At the beginning of 2023, I penned an article detailing how to host your website on AWS, configuring the necessary resources via Terraform and establishing a CI/CD pipeline utilizing GitHub Actions.
 
 In this piece, we'll explore how to achieve a similar outcome by self-hosting in our own lab. While we won't match AWS's SLAs, and our hosting costs will exceed the 60 cents per month we pay on the AWS bill, why are we doing this?
 
@@ -33,14 +33,14 @@ Our architecture will be composed as follows:
 
 ![architecture](architecture.png)
 
-If it seems complex, don't worry, we'll go over each element in detail shortly!  :smile:
+If it seems complex, don't worry, we'll go over each element in detail shortly! 😄
 
 ## 2 Traefik
 
 From docs:
 
 "Traefik is a leading modern reverse proxy and load balancer that makes deploying microservices easy. Traefik integrates with your existing infrastructure components and configures itself automatically and dynamically. 
-Traefik is designed to be as simple as possible to operate, but capable of handling large, highly-complex deployments across a wide range of environments and protocols in public, private, and hybrid clouds. It also comes with a powerful set of middlewares that enhance its capabilities to include load balancing, API gateway, orchestrator ingress, as well as east-west service communication and more"
+Traefik is designed to be as simple as possible to operate, but capable of handling large, highly-complex deployments across a wide range of environments and protocols in public, private, and hybrid clouds. It also comes with a powerful set of middlewares that enhance its capabilities to include load balancing, API gateway, orchestrator ingress, as well as east-west service communication and more."
 
 When using Docker as a provider, Traefik uses container labels to retrieve its routing configuration.
 
@@ -61,7 +61,7 @@ For certificate validation for our domain example.com, we'll utilize ACME (Autom
 
 We'll opt for the DNS-01 challenge type since we have full access to the records of our web domain.
 
-### 3 DNS-01 Challenge
+### 3.1 DNS-01 Challenge
 
 
 The DNS-01 challenge consists of the following phases:
@@ -74,13 +74,13 @@ The DNS-01 challenge consists of the following phases:
 
 4. Once the DNS record has been successfully added and the ACME verification system has confirmed its presence, the domain validation process is complete, and the certificate can be issued.
 
-## 5 How do we map our public IP address to our domain?
+## 4 How do we map our public IP address to our domain?
 
 At this point, our containers are up and running within the homelab, and Traefik is publicly exposed and ready to receive connections. However, we have a problem: how do we tell the world that traffic directed to the endpoint example.com should be routed to our homelab?
 
 We need to associate the public IP address of our homelab with our domain example.com.
 
-So, we'll create a CNAME record within our domain in AWS to map it to the public IP address of our homelab.
+So, we'll create an A record within our domain in AWS to map it to the public IP address of our homelab.
 
 However, as simple homeowners, we have an additional problem: our public IP address changes.
 
@@ -95,7 +95,7 @@ Fortunately, I wrote an article a few months ago that explains in detail how to 
 
 You are welcome!
 
-## 4 Docker-compose
+## 5 Docker-compose
 
 Now let's put together everything we've discussed by creating our docker-compose.
 
@@ -222,18 +222,18 @@ and visit the endpoint specified in the docker-compose to see our website up and
 
 ![get](get.png)
 
-## 7 Conclusions
+## 6 Conclusions
 
 In this article, we've explored self-hosting our website. I should tell you that what we've just done is pretty cool and quite resilient, but I'm not a salesperson, so I'll be honest: we're far from the SLAs and costs that this architecture would have on AWS.
 This is one of those cases where using a cloud provider is more advantageous.
 
 Here are some examples of what could go wrong:
 
-- **SLA (Service Level Agreement)**: If there's a power outage in your home, the website becomes inaccessible. The same would happen if there were connectivity issues with your internet provider. Estimating just a 10-minute outage per month would result in 120 minutes lost per year (2 hours), bringing the SLA down to 99.86%, lower than what's guaranteed by an S3 bucket on AWS.
+- **SLA (Service Level Agreement)**: If there's a power outage in your home, the website becomes inaccessible. The same would happen if there were connectivity issues with your internet provider. Estimating just a 10-minute outage per month would result in 120 minutes lost per year (2 hours), bringing the SLA down to about 99.98%, lower than what's guaranteed by an S3 bucket on AWS.
 - **Operations**: Patching and upgrading the components used in this article are your responsibility (Operating system, Docker daemon updates).
-- **Security**: By exposing your website behind the public IP address w.x.y.z, you're opening yourself up to a range of security issues. With this type of DNS Challenge, you're also leaking information about dns name for your certificates, allowing a malicious user to scan your DNS and discover subdomains.
+- **Security**: By exposing your website behind the public IP address w.x.y.z, you're opening yourself up to a range of security issues. With this type of DNS Challenge, you're also leaking information about the DNS names of your certificates, allowing a malicious user to scan your DNS and discover subdomains.
 
-## 8 Useful links
+## 7 Useful links
 - [Traefik](https://doc.traefik.io/traefik/)
 
 - [Traefik annotations for Docker](https://doc.traefik.io/traefik/providers/docker/)

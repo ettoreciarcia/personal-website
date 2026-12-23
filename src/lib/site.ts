@@ -2,30 +2,51 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const SITE = {
   title: 'Ettore Ciarcia',
-  description: 'Kubernetes & Cloud Engineer. Notes on Kubernetes, cloud, homelab and AI.',
+  description:
+    'Ettore Ciarcia, Cloud & Kubernetes Engineer at SUSE and Golden Kubestronaut. Articles and talks on Kubernetes, cloud native, Linux and homelab.',
   url: 'https://ettoreciarcia.com',
 };
 
 /** schema.org Person for the site owner; referenced by id from other JSON-LD blocks. */
 export const PERSON_ID = `${SITE.url}/#person`;
-export function personLd(p: {
-  name: string;
-  role: string;
-  organization: { name: string; url: string };
-  profiles: { url: string }[];
-  interests: string[];
-}) {
+export function personLd(
+  p: {
+    name: string;
+    role: string;
+    organization: { name: string; url: string; position?: string };
+    profiles: { url: string }[];
+    interests: string[];
+    education?: { institution: string }[];
+  },
+  extra: { image?: string; credentials?: { name: string; url: string }[] } = {},
+) {
+  const universities = [...new Set((p.education ?? []).map((e) => e.institution))];
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': PERSON_ID,
     name: p.name,
     url: SITE.url,
-    image: `${SITE.url}/og-default.png`,
-    jobTitle: p.role,
+    image: extra.image ?? `${SITE.url}/og-default.png`,
+    // Searchable headline first, then the official title at the current employer.
+    jobTitle: p.organization.position ? [p.role, p.organization.position] : p.role,
     worksFor: { '@type': 'Organization', name: p.organization.name, url: p.organization.url },
+    ...(universities.length && { alumniOf: universities.map((name) => ({ '@type': 'CollegeOrUniversity', name })) }),
     sameAs: p.profiles.map((x) => x.url).filter((u) => u.startsWith('http')),
     knowsAbout: ['Kubernetes', 'Cloud Native', 'CNCF', 'Infrastructure as Code', 'Terraform', 'Linux', ...p.interests],
+    ...(extra.credentials?.length && {
+      hasCredential: extra.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, url: c.url })),
+    }),
+  };
+}
+
+/** Person plus the ProfilePage wrapper Google uses for "about the author" pages. */
+export function profilePageLd(path: string, person: Record<string, unknown>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: new URL(path, SITE.url).href,
+    mainEntity: person,
   };
 }
 
@@ -124,7 +145,8 @@ export function entryHref(e: Tagged): string {
     case 'projects':
       return `/project/${e.id}/`;
     case 'certifications':
-      return `/certification/${e.id}/`;
+      // Certifications have no page of their own: the badge on Credly is the proof.
+      return e.data.link;
   }
 }
 

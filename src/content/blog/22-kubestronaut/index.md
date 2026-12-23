@@ -1,7 +1,7 @@
 ---
 title: How to become a Kubestronaut
 date: 2024-07-21
-summary: Are you curious about how to become a Kubestronaut? In this article, I’ll talk about my experience with the certifications and provide useful tips to help you achieve the goal!
+summary: Curious about becoming a Kubestronaut? My experience with all five Kubernetes certifications, plus practical tips to help you reach the goal!
 category: Cloud & Kubernetes
 tags:
   - Kubernetes
@@ -10,12 +10,12 @@ tags:
 image: ./featured.jpg
 ---
 
-## 0 Premise
+## 0 Disclaimer
 
 <aside class="callout callout-note">
 
 Talking about certifications in this field is always very divisive.
-So, let me start with a premise: certifications do not make someone a guru. I know highly skilled people who don’t have a single certification, and people who don’t even know how to write in a terminal who have many certifications.
+So, let me start with a disclaimer: certifications do not make someone a guru. I know highly skilled people who don’t have a single certification, and people who don’t even know how to write in a terminal who have many certifications.
 
 I wrote this article in July 2024, so please check if the certification study topics have changed in the meantime.
 
@@ -28,7 +28,7 @@ If this article was helpful and you have already scheduled your exam, you can se
 
 It's a recognition from the CNCF for those who successfully obtain all Kubernetes-related certifications ([CKA](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/), [CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/), [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/), [KCNA](https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/), [KCSA](https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/)).
 
-In my case, I achieved it on July 16th. My face is even on the [CNCF website](https://www.cncf.io/training/kubestronaut/?_sft_lf-country=it&p=ettore-ciarcia) now
+In my case, I achieved it on July 16th. My face is even on the [CNCF website](https://www.cncf.io/training/kubestronaut/?_sft_lf-country=it&p=ettore-ciarcia) now.
 
 ![cncf-website](cncf-website.png)
 
@@ -67,11 +67,11 @@ I haven't personally completed these courses in their entirety. I only looked at
 
 1. The courses by [Mumshad Mannambeth](https://www.udemy.com/user/mumshad-mannambeth/). You can find them on both KodeKloud and Udemy.
 
-2. Complete the practice exams on [killer.sh](killer.sh) that are provided with the purchase of the certification
+2. Complete the practice exams on [killer.sh](https://killer.sh) that are provided with the purchase of the certification.
 
 3. Complete the scenarios on [KillerCoda](https://killercoda.com/). There are about 200 scenarios you can use to practice before the certification.
 
-## 4 My experience with PSI Secure Browser and environment checks
+## 5 My experience with PSI Secure Browser and environment checks
 
 When you schedule your certification, you'll have the option to choose a time slot. There must be at least 24 hours between scheduling the exam and taking it, you cannot book an exam in the evening for the following morning.
 
@@ -91,15 +91,15 @@ My experience with PSI Secure Browser is quite disheartening:
 
 ![simulation-view](simulation-view.png)
 
-## 5 My experience with each individual certification
+## 6 My experience with each individual certification
 
 In the following lines, I will share my experience with each individual certification. I’ll also provide the materials that I wished I had found online and for free while preparing for the certifications. Let's get started!
 
-### 5.1 Certified Kubernetes Administrator (CKA)
+### 6.1 Certified Kubernetes Administrator (CKA)
 
 This is certainly one of the most well-known Kubernetes certifications. It is designed for those who will be managing the Kubernetes cluster (etcd, kube-apiserver, kubelet, controller manager, scheduler).
 
-Here are the questions that a colleague who recently took the exam received. It’s been over a year since my CKA exam, so I don’t remember them anymore
+Here are the questions that a colleague who recently took the exam received. It’s been over a year since my CKA exam, so I don’t remember them anymore.
 Thanks to [Marco Ferraioli](https://paranoiasystem.com/about/)
 
 1. Write to a file which pod with label X consumed the most CPU
@@ -123,21 +123,21 @@ I’m sharing my experience with the CKA here.
 
 [CKA-simulation](/killersh-simulations/CKA.html)
 
-### 5.2 Certified Kubernetes Application Developer (CKAD)
+### 6.2 Certified Kubernetes Application Developer (CKAD)
 
-By far, the easiest certification among those in lab mode. Below are the topics covered:
+By far, the easiest certification among those in lab mode.
 
 I don’t have specific advice for this certification. These are the questions I received in the simulation on killer.sh.
 
 [CKAD-simulation](/killersh-simulations/CKAD.html)
 
 
-### 5.3 Kubernetes and Cloud Native Associate (KCNA)
+### 6.3 Kubernetes and Cloud Native Associate (KCNA)
 
 In this case, I don’t have any simulations to recommend. Among the two quiz-based certifications, this one is definitely the easier. If you've passed the CKAD, this will be a breeze!
 
 
-### 5.4 Kubernetes and Cloud Native Security Associate (KCSA)
+### 6.4 Kubernetes and Cloud Native Security Associate (KCSA)
 
 For this certification, I had limited study material. I took it in June 2024, and there were no online courses available since the certification had been launched just a few months prior.
 
@@ -145,7 +145,7 @@ Checking the [security](https://kubernetes.io/docs/concepts/security/) section o
 
 I don’t have any simulations to share for this certification.
 
-### 5.5 Certified Kubernetes Security Specialist (CKS)
+### 6.5 Certified Kubernetes Security Specialist (CKS)
 
 Among all the certifications I completed, this one was the most “nerve-wracking” for me. Many people find it difficult, but for me, the right description is "nerve-wracking."
 
@@ -162,20 +162,20 @@ Here are the questions I received during the actual exam:
 2. Create an AppArmor profile on a node and create a pod that uses that profile 
 3. Network policy that blocks all traffic
 4. Network policy to allow inbound traffic within a namespace only from pods in namespace A and from all pods with a certain label
-5. Improve the security of an API server by removing anonymous login and adding the NodeSelector plugin
+5. Improve the security of an API server by removing anonymous login and adding the NodeRestriction admission plugin
 6. CIS benchmark for control plane and ETCD node
 7. Launch a pod as user 30000 and with a read-only file system, deny privilege escalation
 8. Create a role and role binding + add permissions to a certain existing role
 9. Create a service account that does not automount a token
-10. Sandbox Gvisor
+10. Sandbox gVisor
 11. Improve the security of a Docker image and a Deployment
 12. Change the encryption protocol versions for etcd and the control plane
 13. Audit policy 
 14. Image Webhook Policy
 15. Create a new policy with Falco
-16. Scan vulnerabilities with TRIVY for images that had HIGH and CRITICAL severity
+16. Scan vulnerabilities with Trivy for images that had HIGH and CRITICAL severity
 
-## 6 Tips & Tricks
+## 7 Tips & Tricks
 
 Here’s a roundup of tips for the certifications:
 
@@ -188,14 +188,14 @@ k run [pod_name] --image=[image_name] --dry-run=client -o yaml > pod.yml
 
 3. In the terminal, you have the option to use kubectl autocomplete, use it
 4. Aliases for kubectl are already set. Time is short, don’t type `kubectl` but `k`
-5. There will be questions where you'll need to work on static pods. Make sure to create a backup copy of those files before modifying them. Also, ensure that you remove them from the directory.`/etc/kubernetes/manifest`, You will put them back once the modifications are complete. This way, you ensure that the static pod comes up with the correct configuration.
+5. There will be questions where you'll need to work on static pods. Make sure to create a backup copy of those files before modifying them. Also, ensure that you remove them from the `/etc/kubernetes/manifests` directory; you will put them back once the modifications are complete. This way, you ensure that the static pod comes up with the correct configuration.
 6. Make sure to switch the context you’re working on between questions. If you perform a task in the wrong context, you risk losing points for that question and affecting subsequent questions that depend on the correct context
 7. If you need to create a deployment, don’t navigate the documentation. Use ```k create deployment [deployment_name] --image=[image_name] --replicas=[replicas_number] --dry-run=client -o yaml > deployment.yml ```
 8. If you don’t remember which flags to pass to a certain command, use the kubectl helper with: ```kubectl <command> --help```
 9. If you absolutely must use the documentation, try not to read it in its entirety. Use "find" to search for keywords instead.
 10. If you’re testing the permissions of a service account or a role, use [kubectl auth can-i](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/)
 
-## 7 Here’s the path I recommend for the certifications:
+## 8 Here’s the path I recommend for the certifications
 
 First, we need to distinguish between two categories:
 
@@ -217,19 +217,19 @@ Here’s the order of difficulty for the quiz-based certifications:
 
 2. KCSA
 
-## 8 Costs
+## 9 Costs
 
 The cost of each certification at the time of writing this article is as follows:
 
-CKAD: 395$
+CKAD: $395
 
-CKA: 395$
+CKA: $395
 
-CKS: 395$
+CKS: $395
 
-KCNA: 250$
+KCNA: $250
 
-KCSA: 250$
+KCSA: $250
 
 For a total cost of **$1685**
 
@@ -240,27 +240,27 @@ However, you might find online coupons that can save you between 20% and 40% on 
 Additionally, there are bundles available that allow you to save further if you purchase more than one certification.
 
 
-For example, if you want to become a Kubestronaut and don’t have any of the certifications, you can take the courses with [this bundle](https://training.linuxfoundation.org/certification/kubestronaut-bundle/)
+For example, if you want to become a Kubestronaut and don’t have any of the certifications, you can take the courses with [this bundle](https://training.linuxfoundation.org/certification/kubestronaut-bundle/).
 
 ![bundle](bundle.png)
 
 For finding coupons, I recommend this [GitHub project](https://github.com/techiescamp/linux-foundation-coupon) which tracks the latest active coupons.
 
-By applying the coupon found on that site today, you can save this amount
+By applying the coupon found on that site today, you can save this amount:
 
 ![cost-savings](cost-savings.png)
 
 To recap:
 
-Total Cost of Individual Certifications: **1685$**
+Total Cost of Individual Certifications: **$1685**
 
-Total Cost for the Bundle with All Certifications: **1495$**
+Total Cost for the Bundle with All Certifications: **$1495**
 
-Cost for All Certifications After Applying the Coupon: **1196$**
+Cost for All Certifications After Applying the Coupon: **$1196**
 
 The best way to save money is by using bundles and coupons!
 
-## 9 Conclusions
+## 10 Conclusions
 
 In this article, we’ve taken a tour of the Kubernetes certification landscape. I hope this material will be helpful if you decide to pursue these certifications.
 
